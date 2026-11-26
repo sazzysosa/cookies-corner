@@ -6,7 +6,7 @@
   <title>Cookie's Corner | Salon Groomerski Warszawa – ul. Jana Kasprowicza 119E</title>
   <meta name="description" content="Cookie's Corner Salon Groomerski w Warszawie (ul. Jana Kasprowicza 119E). Ciepła, bezstresowa pielęgnacja psów. Pierwsza wizyta w promocyjnej cenie od 100 zł!" />
 
-  <!-- Google Fonts: Quicksand for cozy rounded headings & Plus Jakarta Sans for clean body text -->
+  <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
@@ -60,7 +60,6 @@
   </script>
 
   <style>
-    /* Custom subtle animations and cozy organic shapes */
     body {
       background-color: #FDF9F4;
       color: #2D1635;
@@ -73,23 +72,13 @@
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(2deg); }
-    }
-
-    @keyframes bubbleFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-10px) scale(1.04); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
     }
 
     .animate-float {
       animation: floatSlow 5s ease-in-out infinite;
     }
 
-    .animate-bubble {
-      animation: bubbleFloat 6s ease-in-out infinite;
-    }
-
-    /* Cozy subtle paw dot background pattern */
     .bg-cozy-pattern {
       background-image: radial-gradient(rgba(201, 178, 224, 0.35) 1.5px, transparent 1.5px),
                         radial-gradient(rgba(244, 193, 80, 0.25) 1.5px, #FDF9F4 1.5px);
@@ -97,7 +86,6 @@
       background-position: 0 0, 18px 18px;
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 10px;
     }
@@ -115,6 +103,301 @@
   </style>
 </head>
 <body class="antialiased selection:bg-lavender-200 selection:text-plum overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- TOP ANNOUNCEMENT BAR                                                  -->
+  <!-- ===================================================================== -->
+  <div class="bg-plum text-cream text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-block bg-duck text-plum font-heading font-bold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
+        🐾 Promo
+      </span>
+      <span data-i18n="topBanner">
+        Promo Pierwsza Wizyta: Małe psy 100 zł • Średnie 150 zł • Duże 200 zł
+      </span>
+      <a href="#booking" class="underline decoration-duck decoration-2 underline-offset-4 font-semibold text-duck hover:text-white transition" data-i18n="topBannerCta">
+        Umów wizytę →
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-lavender-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Name -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <!-- Self-Contained Custom SVG Emblem matching Cookie's Corner Logo -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Cookie's Corner Logo">
+            <circle cx="60" cy="60" r="57" fill="#2D1635" />
+            <circle cx="60" cy="60" r="51" fill="#F9F6FC" />
+            <circle cx="60" cy="60" r="39" fill="#C9B2E0" />
+            <!-- Bubbles -->
+            <circle cx="34" cy="46" r="4" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="86" cy="44" r="3.5" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="82" cy="54" r="2.5" fill="#FFFFFF" opacity="0.85" />
+            <!-- Cute Pup Face -->
+            <ellipse cx="42" cy="56" rx="8" ry="12" transform="rotate(-18 42 56)" fill="#2D1635" />
+            <ellipse cx="78" cy="56" rx="8" ry="12" transform="rotate(18 78 56)" fill="#2D1635" />
+            <circle cx="60" cy="57" r="16" fill="#8C583A" />
+            <ellipse cx="60" cy="62" rx="11" ry="8" fill="#D9A37C" />
+            <circle cx="54" cy="54" r="2.6" fill="#1E0E24" />
+            <circle cx="66" cy="54" r="2.6" fill="#1E0E24" />
+            <circle cx="54.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+            <circle cx="66.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+            <ellipse cx="60" cy="59.5" rx="3" ry="2.2" fill="#1E0E24" />
+            <path d="M56 64 Q60 68 64 64" stroke="#1E0E24" stroke-width="2" fill="none" stroke-linecap="round" />
+            <!-- Rubber Duck -->
+            <circle cx="81" cy="70" r="4.5" fill="#F4C150" />
+            <circle cx="83" cy="66" r="3" fill="#F4C150" />
+            <polygon points="85.5,66 88.5,67 85.5,68" fill="#E07A2E" />
+            <!-- Bubble Tub -->
+            <path d="M34 74 L86 74 L81 90 Q80 94 75 94 L45 94 Q40 94 39 90 Z" fill="#FFFFFF" stroke="#2D1635" stroke-width="2.5" />
+            <circle cx="43" cy="73" r="5" fill="#FFFFFF" />
+            <circle cx="52" cy="72" r="6" fill="#FFFFFF" />
+            <circle cx="63" cy="72" r="5.5" fill="#FFFFFF" />
+            <circle cx="74" cy="73" r="5" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-heading font-bold text-lg sm:text-xl text-plum leading-tight">
+            Cookie’s Corner
+          </span>
+          <span class="block text-[11px] sm:text-xs font-medium text-caramel tracking-wide" data-i18n="brandSubtitle">
+            Salon Groomerski • Warszawa
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-plum/85">
+        <a href="#services" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navServices">Usługi i Cennik</a>
+        <a href="#about" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navAbout">O nas</a>
+        <a href="#gallery" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navGallery">Galeria</a>
+        <a href="#booking" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navBooking">Rezerwacja</a>
+        <a href="#contact" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navContact">Kontakt</a>
+      </nav>
+
+      <!-- Right Actions: PL/EN Switcher + Direct WhatsApp + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bilingual Toggle Pill -->
+        <div class="inline-flex items-center bg-lavender-100 p-1 rounded-full border border-lavender-200" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            id="btn-lang-pl"
+            onclick="setLanguage('pl')"
+            class="px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-plum text-white shadow-sm cursor-pointer"
+          >
+            PL
+          </button>
+          <button
+            type="button"
+            id="btn-lang-en"
+            onclick="setLanguage('en')"
+            class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-plum/70 hover:text-plum cursor-pointer"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Direct WhatsApp Button in Header -->
+        <a
+          href="https://wa.me/48690768000?text=Dzie%C5%84%20dobry!%20Chc%C4%99%20um%C3%B3wi%C4%87%20pieska%20na%20wizyt%C4%99%20w%20Cookie's%20Corner."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition"
+        >
+          <span>💬</span>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2.5 rounded-2xl bg-lavender-100 text-plum hover:bg-lavender-200 transition cursor-pointer"
+        >
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-card border-t border-lavender-200 px-4 pt-3 pb-5 space-y-2 shadow-cozy">
+      <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navServices">Usługi i Cennik</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navAbout">O nas</a>
+      <a href="#gallery" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navGallery">Galeria</a>
+      <a href="#booking" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navBooking">Rezerwacja</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navContact">Kontakt</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION                                                          -->
+  <!-- ===================================================================== -->
+  <section class="relative bg-cozy-pattern py-12 sm:py-16 lg:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 bg-lavender-100 border border-lavender-300/70 text-plum px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+            <span>📍</span>
+            <span data-i18n="heroBadge">Warszawa Bielany • ul. Jana Kasprowicza 119E</span>
+          </div>
+
+          <h1 class="font-heading font-bold text-3xl sm:text-5xl text-plum leading-[1.15] tracking-tight" data-i18n="heroTitle">
+            Zadbaj o swojego pupila w Cookie’s Corner!
+          </h1>
+
+          <p class="text-base sm:text-lg text-plum/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroSubtitle">
+            Ciepły, przytulny salon groomerski otwarty dla piesków z bliska i z daleka. Delikatna pielęgnacja pełna cierpliwości, miłości i bąbelkowej radości — bez pośpiechu i stresu.
+          </p>
+
+          <!-- First Visit Promo Callout Card -->
+          <div class="bg-cream-card border-2 border-lavender-300 rounded-3xl p-4 sm:p-5 shadow-cozy max-w-xl mx-auto lg:mx-0">
+            <div class="flex items-center justify-center lg:justify-start gap-2 mb-3">
+              <span class="bg-duck text-plum font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="promoRibbon">
+                PROMO PIERWSZA WIZYTA
+              </span>
+              <span class="text-xs font-semibold text-caramel">🦴</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+              <div class="bg-lavender-50 rounded-2xl p-2.5 sm:p-3 border border-lavender-200">
+                <span class="block text-xs text-plum/70 font-medium" data-i18n="sizeSmallLabel">Małe psy</span>
+                <span class="font-heading font-bold text-lg sm:text-xl text-plum">100 zł</span>
+              </div>
+              <div class="bg-duck-soft rounded-2xl p-2.5 sm:p-3 border border-duck/60">
+                <span class="block text-xs text-plum/80 font-medium" data-i18n="sizeMediumLabel">Średnie psy</span>
+                <span class="font-heading font-bold text-lg sm:text-xl text-plum">150 zł</span>
+              </div>
+              <div class="bg-lavender-50 rounded-2xl p-2.5 sm:p-3 border border-lavender-200">
+                <span class="block text-xs text-plum/70 font-medium" data-i18n="sizeLargeLabel">Duże psy</span>
+                <span class="font-heading font-bold text-lg sm:text-xl text-plum">200 zł</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+            <a
+              href="#booking"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-plum hover:bg-plum-light text-white font-heading font-bold text-base px-7 py-4 rounded-full shadow-cozy-lg hover:-translate-y-0.5 transition-all"
+            >
+              <span>🐾</span>
+              <span data-i18n="heroBtnBook">Zarezerwuj wizytę</span>
+            </a>
+
+            <a
+              href="https://wa.me/48690768000?text=Dzie%C5%84%20dobry!%20Chc%C4%99%20um%C3%B3wi%C4%87%20pieska%20na%20wizyt%C4%99%20w%20Cookie's%20Corner."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold text-base px-7 py-4 rounded-full shadow-cozy hover:-translate-y-0.5 transition-all"
+            >
+              <span>💬</span>
+              <span data-i18n="heroBtnWhatsapp">Napisz na WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Emblem Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <div class="bg-gradient-to-b from-lavender-100 to-cream-card p-6 sm:p-8 rounded-[2.5rem] border-2 border-lavender-300 shadow-cozy-lg text-center">
+              <!-- Large Crisp Custom SVG Emblem -->
+              <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto animate-float">
+                <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-md" aria-label="Cookie's Corner Salon Groomerski Emblem">
+                  <defs>
+                    <path id="topArc" d="M 34,120 A 86,86 0 1,1 206,120" />
+                    <path id="bottomArc" d="M 42,132 A 78,78 0 0,0 198,132" />
+                  </defs>
+                  <!-- Outer Plum Ring -->
+                  <circle cx="120" cy="120" r="115" fill="#2D1635" />
+                  <circle cx="120" cy="120" r="103" fill="#F9F6FC" />
+                  <circle cx="120" cy="120" r="76" fill="#C9B2E0" stroke="#2D1635" stroke-width="3" />
+
+                  <!-- Arched Brand Text -->
+                  <text fill="#2D1635" font-family="Quicksand, sans-serif" font-weight="700" font-size="21" letter-spacing="1.5">
+                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">COOKIE’S CORNER</textPath>
+                  </text>
+                  <text fill="#2D1635" font-family="Quicksand, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">
+                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SALON GROOMERSKI</textPath>
+                  </text>
+
+                  <!-- Paw accents on ring -->
+                  <text x="26" y="128" font-size="16">🐾</text>
+                  <text x="195" y="128" font-size="16">🐾</text>
+
+                  <!-- Scissors & Clipper at top -->
+                  <g transform="translate(103, 52) scale(0.85)">
+                    <rect x="16" y="0" width="12" height="22" rx="4" fill="#452352" />
+                    <line x1="6" y1="8" x2="32" y2="28" stroke="#2D1635" stroke-width="3.5" stroke-linecap="round" />
+                    <line x1="32" y1="8" x2="6" y2="28" stroke="#2D1635" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="5" cy="7" r="4.5" fill="none" stroke="#2D1635" stroke-width="3" />
+                    <circle cx="33" cy="7" r="4.5" fill="none" stroke="#2D1635" stroke-width="3" />
+                  </g>
+
+                  <!-- Soap Bubbles -->
+                  <circle cx="68" cy="96" r="7" fill="#FFFFFF" opacity="0.85" />
+                  <circle cx="172" cy="92" r="6" fill="#FFFFFF" opacity="0.85" />
+                  <circle cx="164" cy="112" r="4.5" fill="#FFFFFF" opacity="0.85" />
+
+                  <!-- Cute Yorkie / Maltipoo in Bubble Bath -->
+                  <ellipse cx="86" cy="116" rx="14" ry="22" transform="rotate(-18 86 116)" fill="#2D1635" />
+                  <ellipse cx="154" cy="116" rx="14" ry="22" transform="rotate(18 154 116)" fill="#2D1635" />
+                  <circle cx="120" cy="116" r="30" fill="#8C583A" stroke="#2D1635" stroke-width="2.5" />
+                  <!-- Fluffy tuft -->
+                  <path d="M108 88 Q120 76 132 88" fill="#8C583A" stroke="#2D1635" stroke-width="2.5" />
+                  <!-- Muzzle -->
+                  <ellipse cx="120" cy="126" rx="20" ry="14" fill="#E3B18B" />
+                  <!-- Eyes -->
+                  <circle cx="109" cy="111" r="4.5" fill="#1E0E24" />
+                  <circle cx="131" cy="111" r="4.5" fill="#1E0E24" />
+                  <circle cx="110.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+                  <circle cx="132.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+                  <!-- Nose & Smile -->
+                  <ellipse cx="120" cy="121" rx="5.5" ry="4" fill="#1E0E24" />
+                  <path d="M112 129 Q120 136 128 129" stroke="#1E0E24" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  <path d="M117 132 Q120 139 123 132" fill="#F28B9C" />
+
+                  <!-- Rubber Duck -->
+                  <circle cx="158" cy="138" r="8" fill="#F4C150" stroke="#2D1635" stroke-width="2" />
+                  <circle cx="162" cy="130" r="5.5" fill="#F4C150" stroke="#2D1635" stroke-width="2" />
+                  <polygon points="167,130 173,132 167,134" fill="#E07A2E" />
+
+                  <!-- Bathtub & Foam -->
+                  <path d="M72 146 L168 146 L160 175 Q158 182 148 182 L92 182 Q82 182 80 175 Z" fill="#FFFFFF" stroke="#2D1635" stroke-width="3.5" />
+                  <circle cx="88" cy="145" r="9" fill="#FFFFFF" />
+                  <circle cx="104" cy="143" r="11" fill="#FFFFFF" />
+                  <circle cx="122" cy="143" r="10" fill="#FFFFFF" />
+                  <circle cx="140" cy="144" r="9.5" fill="#FFFFFF" />
+                  <circle cx="154" cy="146" r="8" fill="#FFFFFF" />
+                </svg>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-lavender-200 flex items-center justify-center gap-3 text-left">
+                <div class="w-10 h-10 rounded-full bg-duck-soft flex items-center justify-center text-xl shrink-0">
+                  🦆
+                </div>
+                <div>
+                  <p class="font-heading font-bold text-sm text-plum" data-i18n="heroTagTitle">100% Cierpliwości i Ciepła</p>
+                  <p class="text-xs text-plum/70" data-i18n="heroTagSub">Indywidualne wizyty bez klatek</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===================================================================== -->
   <!-- SERVICES & PRICE LIST ("USŁUGI WEDŁUG RASY" / "SERVICES BY BREED")    -->
@@ -150,18 +433,18 @@
             </p>
           </div>
           <div class="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
-            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center">
+            <button type="button" onclick="selectServiceForBooking('promo-small')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center transition cursor-pointer">
               <span class="block text-xs text-lavender-200" data-i18n="sizeSmallShort">Małe psy</span>
               <span class="font-heading font-bold text-xl sm:text-2xl text-duck">100 zł</span>
-            </div>
-            <div class="bg-white/15 backdrop-blur-sm border border-duck/60 rounded-2xl px-4 py-3 text-center">
+            </button>
+            <button type="button" onclick="selectServiceForBooking('promo-medium')" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-duck/60 rounded-2xl px-4 py-3 text-center transition cursor-pointer">
               <span class="block text-xs text-lavender-200" data-i18n="sizeMediumShort">Średnie psy</span>
               <span class="font-heading font-bold text-xl sm:text-2xl text-duck">150 zł</span>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center">
+            </button>
+            <button type="button" onclick="selectServiceForBooking('promo-large')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center transition cursor-pointer">
               <span class="block text-xs text-lavender-200" data-i18n="sizeLargeShort">Duże psy</span>
               <span class="font-heading font-bold text-xl sm:text-2xl text-duck">200 zł</span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -262,7 +545,7 @@
         </button>
       </div>
 
-      <!-- Breed & Services Cards Grid (Populated via JS for seamless PL/EN switching) -->
+      <!-- Breed & Services Cards Grid -->
       <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </div>
   </section>
@@ -286,7 +569,6 @@
 
       <!-- 3 Cozy Highlight Cards -->
       <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Card 1 -->
         <div class="bg-cream rounded-3xl p-7 border border-lavender-200/80 shadow-cozy hover:-translate-y-1 transition-all">
           <div class="w-14 h-14 rounded-2xl bg-lavender-100 text-plum flex items-center justify-center text-2xl mb-5 shadow-sm">
             💜
@@ -299,7 +581,6 @@
           </p>
         </div>
 
-        <!-- Card 2 -->
         <div class="bg-cream rounded-3xl p-7 border border-lavender-200/80 shadow-cozy hover:-translate-y-1 transition-all">
           <div class="w-14 h-14 rounded-2xl bg-duck-soft text-plum flex items-center justify-center text-2xl mb-5 shadow-sm">
             🧸
@@ -312,7 +593,6 @@
           </p>
         </div>
 
-        <!-- Card 3 -->
         <div class="bg-cream rounded-3xl p-7 border border-lavender-200/80 shadow-cozy hover:-translate-y-1 transition-all">
           <div class="w-14 h-14 rounded-2xl bg-caramel-soft text-caramel flex items-center justify-center text-2xl mb-5 shadow-sm">
             🌿
@@ -329,80 +609,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SERVICES & PRICE LIST ("USŁUGI I CENNIK" / "SERVICES & PRICES")       -->
-  <!-- ===================================================================== -->
-  <section id="services" class="py-16 sm:py-24 bg-cream">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-plum bg-lavender-100 px-3.5 py-1 rounded-full mb-3" data-i18n="servicesEyebrow">
-          Przejrzysty cennik
-        </span>
-        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-plum mb-3" data-i18n="servicesTitle">
-          Usługi i Cennik
-        </h2>
-        <p class="text-plum/75 text-base" data-i18n="servicesSubtitle">
-          Wybierz pakiet dopasowany do wielkości Twojego pieska. Kliknij „Wybierz”, aby od razu uzupełnić formularz rezerwacji.
-        </p>
-      </div>
-
-      <!-- Promotional Banner matching the flyers -->
-      <div class="bg-gradient-to-r from-plum via-plum-light to-plum text-white rounded-3xl p-6 sm:p-8 mb-10 shadow-cozy-lg relative overflow-hidden">
-        <div class="absolute right-4 -bottom-6 text-8xl opacity-10 select-none pointer-events-none">🦴</div>
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
-          <div class="text-center lg:text-left">
-            <span class="inline-block bg-duck text-plum font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="promoTag">
-              Oferta powitalna
-            </span>
-            <h3 class="font-heading font-bold text-2xl sm:text-3xl mb-1" data-i18n="promoBannerTitle">
-              Promo Pierwsza Wizyta — Kompleksowa Pielęgnacja
-            </h3>
-            <p class="text-lavender-100 text-sm sm:text-base" data-i18n="promoBannerDesc">
-              Kąpiel, suszenie, strzyżenie lub trymowanie, obcinanie pazurków i czyszczenie uszu w specjalnej cenie na start!
-            </p>
-          </div>
-          <div class="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
-            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center">
-              <span class="block text-xs text-lavender-200" data-i18n="sizeSmallShort">Małe (do 10 kg)</span>
-              <span class="font-heading font-bold text-xl sm:text-2xl text-duck">100 zł</span>
-            </div>
-            <div class="bg-white/15 backdrop-blur-sm border border-duck/60 rounded-2xl px-4 py-3 text-center">
-              <span class="block text-xs text-lavender-200" data-i18n="sizeMediumShort">Średnie (10–25 kg)</span>
-              <span class="font-heading font-bold text-xl sm:text-2xl text-duck">150 zł</span>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center">
-              <span class="block text-xs text-lavender-200" data-i18n="sizeLargeShort">Duże (pow. 25 kg)</span>
-              <span class="font-heading font-bold text-xl sm:text-2xl text-duck">200 zł</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="service-filters">
-        <button type="button" onclick="filterServices('all')" data-filter="all" class="service-tab active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-plum text-white shadow-sm" data-i18n="filterAll">
-          Wszystkie usługi
-        </button>
-        <button type="button" onclick="filterServices('full')" data-filter="full" class="service-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="filterFull">
-          Kompleksowa pielęgnacja
-        </button>
-        <button type="button" onclick="filterServices('bath')" data-filter="bath" class="service-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="filterBath">
-          Kąpiel i czesanie
-        </button>
-        <button type="button" onclick="filterServices('addons')" data-filter="addons" class="service-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="filterAddons">
-          Zabiegi dodatkowe
-        </button>
-      </div>
-
-      <!-- Services Cards Grid (Populated via JS for seamless PL/EN switching) -->
-      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
   <!-- PHOTO GALLERY ("GALERIA" / "PHOTO GALLERY")                           -->
   <!-- ===================================================================== -->
-  <section id="gallery" class="py-16 sm:py-24 bg-cream-card border-y border-lavender-200/60">
+  <section id="gallery" class="py-16 sm:py-24 bg-cream">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-caramel bg-caramel-soft px-3.5 py-1 rounded-full mb-3" data-i18n="galleryEyebrow">
@@ -418,16 +627,16 @@
 
       <!-- Gallery Filter Buttons -->
       <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-        <button type="button" onclick="filterGallery('all')" data-gfilter="all" class="gallery-tab active px-5 py-2 rounded-full text-sm font-bold transition-all bg-plum text-white shadow-sm" data-i18n="galFilterAll">
+        <button type="button" onclick="filterGallery('all')" data-gfilter="all" class="gallery-tab active px-5 py-2 rounded-full text-sm font-bold transition-all bg-plum text-white shadow-sm cursor-pointer" data-i18n="galFilterAll">
           Wszystkie
         </button>
-        <button type="button" onclick="filterGallery('happy')" data-gfilter="happy" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="galFilterHappy">
+        <button type="button" onclick="filterGallery('happy')" data-gfilter="happy" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100 cursor-pointer" data-i18n="galFilterHappy">
           Zadowoleni Klienci
         </button>
-        <button type="button" onclick="filterGallery('grooming')" data-gfilter="grooming" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="galFilterGrooming">
+        <button type="button" onclick="filterGallery('grooming')" data-gfilter="grooming" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100 cursor-pointer" data-i18n="galFilterGrooming">
           Kąpiel i Strzyżenie
         </button>
-        <button type="button" onclick="filterGallery('salon')" data-gfilter="salon" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream text-plum border border-lavender-200 hover:bg-lavender-100" data-i18n="galFilterSalon">
+        <button type="button" onclick="filterGallery('salon')" data-gfilter="salon" class="gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100 cursor-pointer" data-i18n="galFilterSalon">
           Nasz Salon
         </button>
       </div>
@@ -438,7 +647,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- BOOKING FORM & WHATSAPP INTEGRATION ("REZERWACJA")                    -->
+  <!-- BOOKING FORM & RELIABLE WHATSAPP INTEGRATION ("REZERWACJA")           -->
   <!-- ===================================================================== -->
   <section id="booking" class="py-16 sm:py-24 bg-cozy-pattern">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -456,7 +665,7 @@
                 Umów wizytę dla swojego pupila
               </h2>
               <p class="text-lavender-100 text-sm sm:text-base leading-relaxed mb-8" data-i18n="bookDesc">
-                Wypełnij krótki formularz obok, a wyślemy potwierdzenie terminu. Możesz też wysłać gotową wiadomość jednym kliknięciem na WhatsApp!
+                Wybierz usługę z listy, wpisz dane i kliknij przycisk poniżej — otworzy się gotowa wiadomość na WhatsApp do Cookie’s Corner (690 768 000).
               </p>
 
               <!-- Direct Contact Quick Links -->
@@ -498,9 +707,7 @@
                 rel="noopener noreferrer"
                 class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold py-3.5 px-5 rounded-2xl shadow-md transition"
               >
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.333.996.845.845l3.032-.892A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
-                </svg>
+                <span>💬</span>
                 <span data-i18n="bookDirectWaBtn">Czat na WhatsApp</span>
               </a>
             </div>
@@ -570,15 +777,46 @@
                 </div>
               </div>
 
-              <!-- Service Selection -->
+              <!-- Service Selection (Pre-populated directly in HTML so it is NEVER empty!) -->
               <div>
-                <label for="service-select" class="block text-xs font-bold uppercase tracking-wide text-plum mb-1.5" data-i18n="formServiceLabel">
-                  Wybierz usługę *
+                <label for="serviceSelect" class="block text-xs font-bold uppercase tracking-wide text-plum mb-1.5" data-i18n="formServiceLabel">
+                  Wybierz usługę / rasę *
                 </label>
                 <select
-                  id="service-select"
-                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-lavender-300 text-plum focus:outline-none focus:ring-2 focus:ring-plum"
-                ></select>
+                  id="serviceSelect"
+                  required
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-lavender-300 text-plum font-medium focus:outline-none focus:ring-2 focus:ring-plum"
+                >
+                  <option value="promo-small">✨ Promo Pierwsza Wizyta – Mały pies (100,00 zł)</option>
+                  <option value="promo-medium">✨ Promo Pierwsza Wizyta – Średni pies (150,00 zł)</option>
+                  <option value="promo-large">✨ Promo Pierwsza Wizyta – Duży pies (200,00 zł)</option>
+                  <option value="nail-trim">🐾 Obcinanie pazurków (wszystkie rasy) — 15 min (20,00 zł)</option>
+                  <option value="yorkshire-terrier">Yorkshire Terrier — 90 min (od 150,00 zł)</option>
+                  <option value="maltanczyk">Maltańczyk — 90 min (od 150,00 zł)</option>
+                  <option value="pudel-toy">Pudel Toy — 90 min (od 170,00 zł)</option>
+                  <option value="pudel-miniatura">Pudel miniatura — 120 min (od 170,00 zł)</option>
+                  <option value="pudel-sredni">Pudel średni — 120 min (od 180,00 zł)</option>
+                  <option value="cavapoo">Cavapoo — 90 min (od 170,00 zł)</option>
+                  <option value="cockapoo">Cockapoo — 90 min (od 170,00 zł)</option>
+                  <option value="bichon-frise">Bichon Frise — 90 min (170,00 zł)</option>
+                  <option value="shih-tzu">Shih Tzu — 90 min (od 160,00 zł)</option>
+                  <option value="mix-maly">Mix mały — 90 min (od 160,00 zł)</option>
+                  <option value="mix-sredni">Mix średni — 90 min (od 180,00 zł)</option>
+                  <option value="cocker-spaniel">Cocker Spaniel — 120 min (od 180,00 zł)</option>
+                  <option value="goldendoodle">Goldendoodle — 120 min (od 250,00 zł)</option>
+                  <option value="labradoodle">Labradoodle — 120 min (od 180,00 zł)</option>
+                  <option value="lagotto-romagnolo">Lagotto Romagnolo — 120 min (250,00 zł)</option>
+                  <option value="pomeranian">Pomeranian — 90 min (od 170,00 zł)</option>
+                  <option value="hawanczyk">Hawańczyk — 90 min (od 160,00 zł)</option>
+                  <option value="maltipoo">Maltipoo — 90 min (od 170,00 zł)</option>
+                  <option value="cavalier">Cavalier — 120 min (od 170,00 zł)</option>
+                  <option value="sznaucer-miniaturowy">Sznaucer miniaturowy — 90 min (od 160,00 zł)</option>
+                  <option value="jack-russel">Jack Russel — 120 min (od 180,00 zł)</option>
+                  <option value="border-collie">Border collie — 120 min (od 200,00 zł)</option>
+                  <option value="bialy-owczarek-szwajcarski">Biały Owczarek szwajcarski — 180 min (od 280,00 zł)</option>
+                  <option value="owczarek-australijski">Owczarek australijski — 180 min (od 240,00 zł)</option>
+                  <option value="west-highland">West Highland — 120 min (od 170,00 zł)</option>
+                </select>
               </div>
 
               <!-- First Visit Promo Checkbox -->
@@ -635,33 +873,33 @@
                 ></textarea>
               </div>
 
-              <!-- Submit Buttons -->
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <!-- Submit Button -->
+              <div class="pt-2">
                 <button
                   type="submit"
-                  class="flex-1 bg-plum hover:bg-plum-light text-white font-heading font-bold py-4 px-6 rounded-2xl shadow-cozy hover:-translate-y-0.5 transition-all cursor-pointer"
-                  data-i18n="formSubmitBtn"
+                  class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold text-base py-4 px-6 rounded-2xl shadow-cozy hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
-                  Wyślij zgłoszenie rezerwacji 🐾
+                  <span>💬</span>
+                  <span data-i18n="formSubmitBtn">Wyślij rezerwację przez WhatsApp 🐾</span>
                 </button>
               </div>
             </form>
 
-            <!-- Instant Confirmation & One-Click WhatsApp Summary Box -->
-            <div id="booking-confirmation" class="hidden mt-6 p-6 rounded-3xl bg-lavender-100 border-2 border-plum/20 space-y-4">
+            <!-- Instant Confirmation, Direct WhatsApp Link & Copy Message Fallback -->
+            <div id="booking-confirmation" class="hidden mt-4 p-6 rounded-3xl bg-lavender-100 border-2 border-plum/25 space-y-4">
               <div class="flex items-start gap-3">
                 <span class="text-2xl">🎉</span>
                 <div>
                   <h3 class="font-heading font-bold text-lg text-plum" data-i18n="confirmTitle">
-                    Dziękujemy! Twoje zgłoszenie jest gotowe.
+                    Wiadomość gotowa! Kliknij „Wyślij” w WhatsApp.
                   </h3>
-                  <p class="text-sm text-plum/80 mt-1" data-i18n="confirmSubtitle">
-                    Aby najszybciej potwierdzić godzinę wizyty, wyślij przygotowaną wiadomość bezpośrednio na nasz WhatsApp lub skontaktujemy się telefonicznie:
+                  <p class="text-sm text-plum/85 mt-1" data-i18n="confirmSubtitle">
+                    Po otwarciu aplikacji WhatsApp naciśnij zielony przycisk wysyłania, aby salon Cookie’s Corner otrzymał Twoje zgłoszenie. Jeśli WhatsApp się nie otworzył, użyj przycisków poniżej:
                   </p>
                 </div>
               </div>
 
-              <div id="booking-summary-text" class="bg-white/80 rounded-2xl p-4 text-xs sm:text-sm text-plum font-medium whitespace-pre-line border border-lavender-300"></div>
+              <div id="booking-summary-text" class="bg-white rounded-2xl p-4 text-xs sm:text-sm text-plum font-medium whitespace-pre-line border border-lavender-300"></div>
 
               <div class="flex flex-col sm:flex-row gap-3">
                 <a
@@ -669,17 +907,30 @@
                   href="https://wa.me/48690768000"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold py-3.5 px-5 rounded-2xl shadow-sm transition"
+                  class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-heading font-bold py-3.5 px-5 rounded-2xl shadow-md transition text-center"
                 >
-                  <span data-i18n="confirmWaBtn">Wyślij teraz przez WhatsApp →</span>
+                  <span>💬</span>
+                  <span data-i18n="confirmWaBtn">Otwórz WhatsApp i Wyślij Teraz →</span>
                 </a>
+
+                <button
+                  type="button"
+                  onclick="copyBookingMessage()"
+                  class="px-5 py-3.5 rounded-2xl bg-plum hover:bg-plum-light text-white font-heading font-bold text-sm transition cursor-pointer"
+                  data-i18n="copyMsgBtn"
+                >
+                  📋 Kopiuj treść (SMS/WhatsApp)
+                </button>
+              </div>
+
+              <div class="text-right">
                 <button
                   type="button"
                   onclick="resetBookingForm()"
-                  class="px-5 py-3.5 rounded-2xl bg-white text-plum font-semibold text-sm border border-lavender-300 hover:bg-lavender-50 transition"
+                  class="text-xs font-bold text-plum/70 hover:text-plum underline cursor-pointer"
                   data-i18n="confirmResetBtn"
                 >
-                  Edytuj dane
+                  ← Edytuj dane formularza
                 </button>
               </div>
             </div>
@@ -698,12 +949,19 @@
         <!-- Brand Column -->
         <div class="lg:col-span-4 space-y-4">
           <div class="flex items-center gap-3">
-            <img
-              src="image_44b546.jpg"
-              alt="Cookie's Corner Logo"
-              class="w-14 h-14 rounded-full bg-white p-0.5 object-cover"
-              onerror="this.src='https://placehold.co/120x120/EFE7F7/2D1635?text=Cookie%27s'"
-            />
+            <div class="w-12 h-12 rounded-full bg-white p-0.5 shrink-0">
+              <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+                <circle cx="60" cy="60" r="57" fill="#2D1635" />
+                <circle cx="60" cy="60" r="51" fill="#F9F6FC" />
+                <circle cx="60" cy="60" r="39" fill="#C9B2E0" />
+                <circle cx="60" cy="57" r="16" fill="#8C583A" />
+                <ellipse cx="60" cy="62" rx="11" ry="8" fill="#D9A37C" />
+                <circle cx="54" cy="54" r="2.6" fill="#1E0E24" />
+                <circle cx="66" cy="54" r="2.6" fill="#1E0E24" />
+                <ellipse cx="60" cy="59.5" rx="3" ry="2.2" fill="#1E0E24" />
+                <path d="M34 74 L86 74 L81 90 Q80 94 75 94 L45 94 Q40 94 39 90 Z" fill="#FFFFFF" stroke="#2D1635" stroke-width="2.5" />
+              </svg>
+            </div>
             <div>
               <span class="block font-heading font-bold text-xl text-white">Cookie’s Corner</span>
               <span class="block text-xs text-lavender-200" data-i18n="footerTagline">Salon Groomerski • Warszawa</span>
@@ -727,7 +985,7 @@
               class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-white/15 transition cursor-pointer"
             >
               <span>📋</span>
-              <span id="copy-address-label" data-i18n="copyAddressBtn">Kopiuj adres</span>
+              <span data-i18n="copyAddressBtn">Kopiuj adres</span>
             </button>
 
             <a
@@ -790,7 +1048,7 @@
   <!-- ===================================================================== -->
   <!-- PHOTO LIGHTBOX MODAL                                                  -->
   <!-- ===================================================================== -->
-  <div id="lightbox-modal" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-plum/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-plum/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative max-w-3xl w-full bg-cream-card rounded-3xl overflow-hidden shadow-2xl border-2 border-lavender-300" onclick="event.stopPropagation()">
       <button
         type="button"
@@ -814,7 +1072,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION (Replaces alert() cleanly)                         -->
+  <!-- TOAST NOTIFICATION                                                    -->
   <!-- ===================================================================== -->
   <div id="toast-banner" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-plum text-white px-5 py-3 rounded-full shadow-cozy-lg text-sm font-semibold flex items-center gap-2 border border-duck/40">
     <span>✅</span>
@@ -825,13 +1083,13 @@
   <!-- APPLICATION LOGIC & BILINGUAL DICTIONARY                              -->
   <!-- ===================================================================== -->
   <script>
-    // Current active language ('pl' default, 'en' toggleable)
     let currentLang = 'pl';
     let currentServiceFilter = 'all';
     let currentBreedSearch = '';
     let currentGalleryFilter = 'all';
+    let latestBookingSummary = '';
 
-    // Complete Polish & English dictionary
+    // Bilingual UI dictionary
     const i18n = {
       pl: {
         topBanner: 'Promo Pierwsza Wizyta: Małe psy 100 zł • Średnie 150 zł • Duże 200 zł',
@@ -896,7 +1154,7 @@
         lightboxBookBtn: 'Umów podobną wizytę',
         bookEyebrow: 'Szybka rezerwacja',
         bookTitle: 'Umów wizytę dla swojego pupila',
-        bookDesc: 'Wypełnij krótki formularz obok, a wyślemy potwierdzenie terminu. Możesz też wysłać gotową wiadomość jednym kliknięciem na WhatsApp!',
+        bookDesc: 'Wybierz usługę z listy, wpisz dane i kliknij przycisk poniżej — otworzy się gotowa wiadomość na WhatsApp do Cookie’s Corner (690 768 000).',
         bookPhoneLabel: 'Telefon / SMS / WhatsApp',
         bookAddressLabel: 'Adres salonu',
         bookDirectWaHint: 'Wolisz napisać od razu bez formularza?',
@@ -916,11 +1174,13 @@
         timeAfternoon: 'Popołudnie (12:00 – 16:00)',
         timeEvening: 'Późne popołudnie (16:00 – 19:00)',
         formNotesLabel: 'Dodatkowe uwagi (opcjonalnie)',
-        formSubmitBtn: 'Wyślij zgłoszenie rezerwacji 🐾',
-        confirmTitle: 'Dziękujemy! Twoje zgłoszenie jest gotowe.',
-        confirmSubtitle: 'Aby najszybciej potwierdzić godzinę wizyty, wyślij przygotowaną wiadomość bezpośrednio na nasz WhatsApp:',
-        confirmWaBtn: 'Wyślij teraz przez WhatsApp →',
-        confirmResetBtn: 'Edytuj dane',
+        formSubmitBtn: 'Wyślij rezerwację przez WhatsApp 🐾',
+        confirmTitle: 'Wiadomość gotowa! Kliknij „Wyślij” w WhatsApp.',
+        confirmSubtitle: 'Po otwarciu aplikacji WhatsApp naciśnij zielony przycisk wysyłania, aby salon Cookie’s Corner otrzymał Twoje zgłoszenie. Jeśli WhatsApp się nie otworzył, użyj przycisków poniżej:',
+        confirmWaBtn: 'Otwórz WhatsApp i Wyślij Teraz →',
+        copyMsgBtn: '📋 Kopiuj treść (SMS/WhatsApp)',
+        copiedMsgToast: 'Skopiowano wiadomość rezerwacji!',
+        confirmResetBtn: '← Edytuj dane formularza',
         footerTagline: 'Salon Groomerski • Warszawa',
         footerBio: 'Ciepłe miejsce stworzone z miłości do psów. Zapraszamy sąsiadów z Bielan oraz gości z całej Warszawy!',
         footerLocHeading: 'Adres i Dojazd',
@@ -996,7 +1256,7 @@
         lightboxBookBtn: 'Book a similar session',
         bookEyebrow: 'Easy booking',
         bookTitle: 'Book Your Pup’s Visit',
-        bookDesc: 'Fill out the quick form and we will confirm your appointment slot. You can also send your pre-filled booking directly via WhatsApp in one click!',
+        bookDesc: 'Select a service from the dropdown, fill in your details, and click the button below—WhatsApp will open with your pre-filled message to Cookie’s Corner (690 768 000).',
         bookPhoneLabel: 'Phone / SMS / WhatsApp',
         bookAddressLabel: 'Salon Address',
         bookDirectWaHint: 'Prefer to message us directly?',
@@ -1016,11 +1276,13 @@
         timeAfternoon: 'Afternoon (12:00 PM – 4:00 PM)',
         timeEvening: 'Late Afternoon (4:00 PM – 7:00 PM)',
         formNotesLabel: 'Additional Notes (optional)',
-        formSubmitBtn: 'Prepare Booking Request 🐾',
-        confirmTitle: 'Thank you! Your booking request is ready.',
-        confirmSubtitle: 'For the fastest confirmation, send this pre-filled summary directly to our WhatsApp:',
-        confirmWaBtn: 'Send via WhatsApp Now →',
-        confirmResetBtn: 'Edit Details',
+        formSubmitBtn: 'Send Booking via WhatsApp 🐾',
+        confirmTitle: 'Message ready! Press "Send" inside WhatsApp.',
+        confirmSubtitle: 'Once WhatsApp opens, tap the green Send button so Cookie’s Corner receives your request. If WhatsApp did not open automatically, use the buttons below:',
+        confirmWaBtn: 'Open WhatsApp & Send Now →',
+        copyMsgBtn: '📋 Copy Message (SMS/WhatsApp)',
+        copiedMsgToast: 'Booking message copied!',
+        confirmResetBtn: '← Edit Form Details',
         footerTagline: 'Grooming Salon • Warsaw',
         footerBio: 'A warm, cozy grooming studio built with love for dogs. Welcoming neighbors from Bielany and pups from all across Warsaw!',
         footerLocHeading: 'Address & Directions',
@@ -1035,197 +1297,62 @@
       }
     };
 
-    // Complete 25 Breeds + Flat 20 zł Nail Trimming
+    // Dropdown Options (Promo Tiers + Nail Trim + All 25 Breeds)
+    const dropdownOptionsData = [
+      { id: 'promo-small', sizeValue: 'small', pl: '✨ Promo Pierwsza Wizyta – Mały pies (100,00 zł)', en: '✨ First Visit Promo – Small dog (100.00 zł)' },
+      { id: 'promo-medium', sizeValue: 'medium', pl: '✨ Promo Pierwsza Wizyta – Średni pies (150,00 zł)', en: '✨ First Visit Promo – Medium dog (150.00 zł)' },
+      { id: 'promo-large', sizeValue: 'large', pl: '✨ Promo Pierwsza Wizyta – Duży pies (200,00 zł)', en: '✨ First Visit Promo – Large dog (200.00 zł)' },
+      { id: 'nail-trim', sizeValue: 'small', pl: '🐾 Obcinanie pazurków (wszystkie rasy) — 15 min (20,00 zł)', en: '🐾 Nail Trimming (all breeds) — 15 min (20.00 zł)' },
+      { id: 'yorkshire-terrier', sizeValue: 'small', pl: 'Yorkshire Terrier — 90 min (od 150,00 zł)', en: 'Yorkshire Terrier — 90 min (from 150.00 zł)' },
+      { id: 'maltanczyk', sizeValue: 'small', pl: 'Maltańczyk — 90 min (od 150,00 zł)', en: 'Maltese (Maltańczyk) — 90 min (from 150.00 zł)' },
+      { id: 'pudel-toy', sizeValue: 'small', pl: 'Pudel Toy — 90 min (od 170,00 zł)', en: 'Toy Poodle (Pudel Toy) — 90 min (from 170.00 zł)' },
+      { id: 'pudel-miniatura', sizeValue: 'small', pl: 'Pudel miniatura — 120 min (od 170,00 zł)', en: 'Miniature Poodle (Pudel miniatura) — 120 min (from 170.00 zł)' },
+      { id: 'pudel-sredni', sizeValue: 'medium', pl: 'Pudel średni — 120 min (od 180,00 zł)', en: 'Medium Poodle (Pudel średni) — 120 min (from 180.00 zł)' },
+      { id: 'cavapoo', sizeValue: 'small', pl: 'Cavapoo — 90 min (od 170,00 zł)', en: 'Cavapoo — 90 min (from 170.00 zł)' },
+      { id: 'cockapoo', sizeValue: 'medium', pl: 'Cockapoo — 90 min (od 170,00 zł)', en: 'Cockapoo — 90 min (from 170.00 zł)' },
+      { id: 'bichon-frise', sizeValue: 'small', pl: 'Bichon Frise — 90 min (170,00 zł)', en: 'Bichon Frise — 90 min (170.00 zł)' },
+      { id: 'shih-tzu', sizeValue: 'small', pl: 'Shih Tzu — 90 min (od 160,00 zł)', en: 'Shih Tzu — 90 min (from 160.00 zł)' },
+      { id: 'mix-maly', sizeValue: 'small', pl: 'Mix mały — 90 min (od 160,00 zł)', en: 'Small Mix (Mix mały) — 90 min (from 160.00 zł)' },
+      { id: 'mix-sredni', sizeValue: 'medium', pl: 'Mix średni — 90 min (od 180,00 zł)', en: 'Medium Mix (Mix średni) — 90 min (from 180.00 zł)' },
+      { id: 'cocker-spaniel', sizeValue: 'medium', pl: 'Cocker Spaniel — 120 min (od 180,00 zł)', en: 'Cocker Spaniel — 120 min (from 180.00 zł)' },
+      { id: 'goldendoodle', sizeValue: 'large', pl: 'Goldendoodle — 120 min (od 250,00 zł)', en: 'Goldendoodle — 120 min (from 250.00 zł)' },
+      { id: 'labradoodle', sizeValue: 'medium', pl: 'Labradoodle — 120 min (od 180,00 zł)', en: 'Labradoodle — 120 min (from 180.00 zł)' },
+      { id: 'lagotto-romagnolo', sizeValue: 'medium', pl: 'Lagotto Romagnolo — 120 min (250,00 zł)', en: 'Lagotto Romagnolo — 120 min (250.00 zł)' },
+      { id: 'pomeranian', sizeValue: 'small', pl: 'Pomeranian — 90 min (od 170,00 zł)', en: 'Pomeranian — 90 min (from 170.00 zł)' },
+      { id: 'hawanczyk', sizeValue: 'small', pl: 'Hawańczyk — 90 min (od 160,00 zł)', en: 'Havanese (Hawańczyk) — 90 min (from 160.00 zł)' },
+      { id: 'maltipoo', sizeValue: 'small', pl: 'Maltipoo — 90 min (od 170,00 zł)', en: 'Maltipoo — 90 min (from 170.00 zł)' },
+      { id: 'cavalier', sizeValue: 'small', pl: 'Cavalier — 120 min (od 170,00 zł)', en: 'Cavalier King Charles Spaniel — 120 min (from 170.00 zł)' },
+      { id: 'sznaucer-miniaturowy', sizeValue: 'small', pl: 'Sznaucer miniaturowy — 90 min (od 160,00 zł)', en: 'Miniature Schnauzer (Sznaucer miniaturowy) — 90 min (from 160.00 zł)' },
+      { id: 'jack-russel', sizeValue: 'small', pl: 'Jack Russel — 120 min (od 180,00 zł)', en: 'Jack Russell Terrier — 120 min (from 180.00 zł)' },
+      { id: 'border-collie', sizeValue: 'medium', pl: 'Border collie — 120 min (od 200,00 zł)', en: 'Border Collie — 120 min (from 200.00 zł)' },
+      { id: 'bialy-owczarek-szwajcarski', sizeValue: 'large', pl: 'Biały Owczarek szwajcarski — 180 min (od 280,00 zł)', en: 'White Swiss Shepherd — 180 min (from 280.00 zł)' },
+      { id: 'owczarek-australijski', sizeValue: 'large', pl: 'Owczarek australijski — 180 min (od 240,00 zł)', en: 'Australian Shepherd — 180 min (from 240.00 zł)' },
+      { id: 'west-highland', sizeValue: 'small', pl: 'West Highland — 120 min (od 170,00 zł)', en: 'West Highland White Terrier — 120 min (from 170.00 zł)' }
+    ];
+
+    // Complete 25 Breeds + Flat 20 zł Nail Trimming Cards
     const servicesData = [
-      {
-        id: 'yorkshire-terrier',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Yorkshire Terrier', en: 'Yorkshire Terrier' },
-        price: { pl: 'od 150,00 zł', en: 'from 150.00 zł' },
-        details: null
-      },
-      {
-        id: 'maltanczyk',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Maltańczyk', en: 'Maltese (Maltańczyk)' },
-        price: { pl: 'od 150,00 zł', en: 'from 150.00 zł' },
-        details: null
-      },
-      {
-        id: 'pudel-toy',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Pudel Toy', en: 'Toy Poodle (Pudel Toy)' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'pudel-miniatura',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '120 min',
-        title: { pl: 'Pudel miniatura', en: 'Miniature Poodle (Pudel miniatura)' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'pudel-sredni',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '120 min',
-        title: { pl: 'Pudel średni', en: 'Medium Poodle (Pudel średni)' },
-        price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' },
-        details: null
-      },
-      {
-        id: 'cavapoo',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Cavapoo', en: 'Cavapoo' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'cockapoo',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '90 min',
-        title: { pl: 'Cockapoo', en: 'Cockapoo' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'bichon-frise',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Bichon Frise', en: 'Bichon Frise' },
-        price: { pl: '170,00 zł', en: '170.00 zł' },
-        details: null
-      },
-      {
-        id: 'shih-tzu',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Shih Tzu', en: 'Shih Tzu' },
-        price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' },
-        details: null
-      },
-      {
-        id: 'mix-maly',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Mix mały', en: 'Small Mix (Mix mały)' },
-        price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' },
-        details: null
-      },
-      {
-        id: 'mix-sredni',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '90 min',
-        title: { pl: 'Mix średni', en: 'Medium Mix (Mix średni)' },
-        price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' },
-        details: null
-      },
-      {
-        id: 'cocker-spaniel',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '120 min',
-        title: { pl: 'Cocker Spaniel', en: 'Cocker Spaniel' },
-        price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' },
-        details: null
-      },
-      {
-        id: 'goldendoodle',
-        category: 'large',
-        sizeValue: 'large',
-        duration: '120 min',
-        title: { pl: 'Goldendoodle', en: 'Goldendoodle' },
-        price: { pl: 'od 250,00 zł', en: 'from 250.00 zł' },
-        details: null
-      },
-      {
-        id: 'labradoodle',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '120 min',
-        title: { pl: 'Labradoodle', en: 'Labradoodle' },
-        price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' },
-        details: null
-      },
-      {
-        id: 'lagotto-romagnolo',
-        category: 'medium',
-        sizeValue: 'medium',
-        duration: '120 min',
-        title: { pl: 'Lagotto Romagnolo', en: 'Lagotto Romagnolo' },
-        price: { pl: '250,00 zł', en: '250.00 zł' },
-        details: null
-      },
-      {
-        id: 'pomeranian',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Pomeranian', en: 'Pomeranian' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'hawanczyk',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Hawańczyk', en: 'Havanese (Hawańczyk)' },
-        price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' },
-        details: null
-      },
-      {
-        id: 'maltipoo',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Maltipoo', en: 'Maltipoo' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'cavalier',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '120 min',
-        title: { pl: 'Cavalier', en: 'Cavalier King Charles Spaniel' },
-        price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: null
-      },
-      {
-        id: 'sznaucer-miniaturowy',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '90 min',
-        title: { pl: 'Sznaucer miniaturowy', en: 'Miniature Schnauzer (Sznaucer miniaturowy)' },
-        price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' },
-        details: null
-      },
-      {
-        id: 'jack-russel',
-        category: 'small',
-        sizeValue: 'small',
-        duration: '120 min',
-        title: { pl: 'Jack Russel', en: 'Jack Russell Terrier' },
-        price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' },
-        details: null
-      },
+      { id: 'yorkshire-terrier', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Yorkshire Terrier', en: 'Yorkshire Terrier' }, price: { pl: 'od 150,00 zł', en: 'from 150.00 zł' }, details: null },
+      { id: 'maltanczyk', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Maltańczyk', en: 'Maltese (Maltańczyk)' }, price: { pl: 'od 150,00 zł', en: 'from 150.00 zł' }, details: null },
+      { id: 'pudel-toy', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Pudel Toy', en: 'Toy Poodle (Pudel Toy)' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'pudel-miniatura', category: 'small', sizeValue: 'small', duration: '120 min', title: { pl: 'Pudel miniatura', en: 'Miniature Poodle (Pudel miniatura)' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'pudel-sredni', category: 'medium', sizeValue: 'medium', duration: '120 min', title: { pl: 'Pudel średni', en: 'Medium Poodle (Pudel średni)' }, price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' }, details: null },
+      { id: 'cavapoo', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Cavapoo', en: 'Cavapoo' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'cockapoo', category: 'medium', sizeValue: 'medium', duration: '90 min', title: { pl: 'Cockapoo', en: 'Cockapoo' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'bichon-frise', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Bichon Frise', en: 'Bichon Frise' }, price: { pl: '170,00 zł', en: '170.00 zł' }, details: null },
+      { id: 'shih-tzu', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Shih Tzu', en: 'Shih Tzu' }, price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' }, details: null },
+      { id: 'mix-maly', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Mix mały', en: 'Small Mix (Mix mały)' }, price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' }, details: null },
+      { id: 'mix-sredni', category: 'medium', sizeValue: 'medium', duration: '90 min', title: { pl: 'Mix średni', en: 'Medium Mix (Mix średni)' }, price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' }, details: null },
+      { id: 'cocker-spaniel', category: 'medium', sizeValue: 'medium', duration: '120 min', title: { pl: 'Cocker Spaniel', en: 'Cocker Spaniel' }, price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' }, details: null },
+      { id: 'goldendoodle', category: 'large', sizeValue: 'large', duration: '120 min', title: { pl: 'Goldendoodle', en: 'Goldendoodle' }, price: { pl: 'od 250,00 zł', en: 'from 250.00 zł' }, details: null },
+      { id: 'labradoodle', category: 'medium', sizeValue: 'medium', duration: '120 min', title: { pl: 'Labradoodle', en: 'Labradoodle' }, price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' }, details: null },
+      { id: 'lagotto-romagnolo', category: 'medium', sizeValue: 'medium', duration: '120 min', title: { pl: 'Lagotto Romagnolo', en: 'Lagotto Romagnolo' }, price: { pl: '250,00 zł', en: '250.00 zł' }, details: null },
+      { id: 'pomeranian', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Pomeranian', en: 'Pomeranian' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'hawanczyk', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Hawańczyk', en: 'Havanese (Hawańczyk)' }, price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' }, details: null },
+      { id: 'maltipoo', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Maltipoo', en: 'Maltipoo' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'cavalier', category: 'small', sizeValue: 'small', duration: '120 min', title: { pl: 'Cavalier', en: 'Cavalier King Charles Spaniel' }, price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' }, details: null },
+      { id: 'sznaucer-miniaturowy', category: 'small', sizeValue: 'small', duration: '90 min', title: { pl: 'Sznaucer miniaturowy', en: 'Miniature Schnauzer (Sznaucer miniaturowy)' }, price: { pl: 'od 160,00 zł', en: 'from 160.00 zł' }, details: null },
+      { id: 'jack-russel', category: 'small', sizeValue: 'small', duration: '120 min', title: { pl: 'Jack Russel', en: 'Jack Russell Terrier' }, price: { pl: 'od 180,00 zł', en: 'from 180.00 zł' }, details: null },
       {
         id: 'border-collie',
         category: 'medium',
@@ -1233,10 +1360,7 @@
         duration: '120 min',
         title: { pl: 'Border collie', en: 'Border Collie' },
         price: { pl: 'od 200,00 zł', en: 'from 200.00 zł' },
-        details: {
-          pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu',
-          en: 'Bath, undercoat deshedding, nail trim, ear cleaning'
-        }
+        details: { pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu', en: 'Bath, undercoat deshedding, nail trim, ear cleaning' }
       },
       {
         id: 'bialy-owczarek-szwajcarski',
@@ -1245,10 +1369,7 @@
         duration: '180 min',
         title: { pl: 'Biały Owczarek szwajcarski', en: 'White Swiss Shepherd' },
         price: { pl: 'od 280,00 zł', en: 'from 280.00 zł' },
-        details: {
-          pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu',
-          en: 'Bath, undercoat deshedding, nail trim, ear cleaning'
-        }
+        details: { pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu', en: 'Bath, undercoat deshedding, nail trim, ear cleaning' }
       },
       {
         id: 'owczarek-australijski',
@@ -1257,10 +1378,7 @@
         duration: '180 min',
         title: { pl: 'Owczarek australijski', en: 'Australian Shepherd' },
         price: { pl: 'od 240,00 zł', en: 'from 240.00 zł' },
-        details: {
-          pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu',
-          en: 'Bath, undercoat deshedding, nail trim, ear cleaning'
-        }
+        details: { pl: 'Kąpiel, wyczesanie podszerstka, pazurki, czyszczenie uszu', en: 'Bath, undercoat deshedding, nail trim, ear cleaning' }
       },
       {
         id: 'west-highland',
@@ -1269,10 +1387,7 @@
         duration: '120 min',
         title: { pl: 'West Highland', en: 'West Highland White Terrier' },
         price: { pl: 'od 170,00 zł', en: 'from 170.00 zł' },
-        details: {
-          pl: 'Strzyżenie, kąpiel, higiena oczu i uszu, pazurki',
-          en: 'Haircut, bath, eye & ear hygiene, nail trim'
-        }
+        details: { pl: 'Strzyżenie, kąpiel, higiena oczu i uszu, pazurki', en: 'Haircut, bath, eye & ear hygiene, nail trim' }
       },
       {
         id: 'nail-trim',
@@ -1281,33 +1396,71 @@
         duration: '15 min',
         title: { pl: 'Obcinanie pazurków (wszystkie rasy)', en: 'Nail Trimming (all breeds)' },
         price: { pl: '20,00 zł', en: '20.00 zł' },
-        details: {
-          pl: 'Bezpieczne skrócenie pazurków dla piesków każdej wielkości',
-          en: 'Safe, gentle nail clipping for dogs of any size'
-        }
+        details: { pl: 'Bezpieczne skrócenie pazurków dla piesków każdej wielkości', en: 'Safe, gentle nail clipping for dogs of any size' }
       }
     ];
 
-    // Curated Gallery Photos (warm, cozy grooming & happy dogs) with SVG fallback
+    // Curated Gallery Items with reliable SVG/Unsplash fallbacks
     const galleryData = [
-// ... existing code ... -->
+      {
+        id: 1,
+        category: 'happy',
+        img: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Świeżo po kąpieli i strzyżeniu', en: 'Fresh after bath & haircut' },
+        caption: { pl: 'Mięciutka, pachnąca sierść i mnóstwo smakołyków w nagrodę!', en: 'Soft, fluffy coat and plenty of treats as a reward!' }
+      },
+      {
+        id: 2,
+        category: 'grooming',
+        img: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Delikatne strzyżenie nożyczkami', en: 'Gentle scissor styling' },
+        caption: { pl: 'Spokojna praca bez pośpiechu dopasowana do temperamentu pieska.', en: 'Calm, unhurried styling tailored to your pup’s personality.' }
+      },
+      {
+        id: 3,
+        category: 'grooming',
+        img: 'https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Relaksująca kąpiel bąbelkowa', en: 'Relaxing bubble bath' },
+        caption: { pl: 'Ciepła woda i hipoalergiczne kosmetyki dla wrażliwej skóry.', en: 'Warm water and hypoallergenic shampoos for sensitive skin.' }
+      },
+      {
+        id: 4,
+        category: 'happy',
+        img: 'https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Pierwsza wizyta maluszka', en: 'Puppy’s very first visit' },
+        caption: { pl: 'Oswajamy szczenięta z pielęgnacją w ciepłej, domowej atmosferze.', en: 'Introducing puppies to grooming in a warm, home-like setting.' }
+      },
+      {
+        id: 5,
+        category: 'salon',
+        img: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Przytulny kącik na Bielanach', en: 'Cozy corner in Bielany' },
+        caption: { pl: 'ul. Jana Kasprowicza 119E — miejsce stworzone z myślą o komforcie pupili.', en: 'ul. Jana Kasprowicza 119E — designed for your pet’s comfort.' }
+      },
+      {
+        id: 6,
+        category: 'happy',
+        img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80',
+        title: { pl: 'Uśmiech po wizycie w Cookie’s Corner', en: 'Post-grooming smiles' },
+        caption: { pl: 'Zadowolony piesek to nasza największa radość!', en: 'A happy pup is our greatest reward!' }
+      }
+    ];
+
     // Switch Language Function
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
 
-      // Update switcher button styles
       const btnPl = document.getElementById('btn-lang-pl');
       const btnEn = document.getElementById('btn-lang-en');
       if (lang === 'pl') {
-        btnPl.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-plum text-white shadow-sm';
-        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-plum/70 hover:text-plum';
+        btnPl.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-plum text-white shadow-sm cursor-pointer';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-plum/70 hover:text-plum cursor-pointer';
       } else {
-        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-plum text-white shadow-sm';
-        btnPl.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-plum/70 hover:text-plum';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-plum text-white shadow-sm cursor-pointer';
+        btnPl.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-plum/70 hover:text-plum cursor-pointer';
       }
 
-      // Translate all static [data-i18n] nodes
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (i18n[lang] && i18n[lang][key]) {
@@ -1315,7 +1468,6 @@
         }
       });
 
-      // Update placeholders
       document.getElementById('breed-search-input').placeholder = lang === 'pl'
         ? 'Szukaj rasy (np. York, Pudel, Cavapoo)...'
         : 'Search breed (e.g. Yorkie, Poodle, Cavapoo)...';
@@ -1323,13 +1475,25 @@
       document.getElementById('dog-info').placeholder = lang === 'pl' ? 'np. Cookie, York / Maltipoo' : 'e.g. Cookie, Yorkie / Maltipoo';
       document.getElementById('booking-notes').placeholder = lang === 'pl' ? 'np. wrażliwa skóra, pierwsza kąpiel...' : 'e.g. sensitive skin, first bath...';
 
-      // Re-render dynamic sections
       renderServices();
-      populateServiceDropdown();
+      updateServiceDropdownLanguage();
       renderGallery();
     }
 
-    // Handle Live Search Input
+    // Update existing <option> labels in #serviceSelect without ever clearing it
+    function updateServiceDropdownLanguage() {
+      const select = document.getElementById('serviceSelect');
+      if (!select) return;
+      const currentVal = select.value;
+      select.innerHTML = dropdownOptionsData.map((opt) => `
+        <option value="${opt.id}">${opt[currentLang]}</option>
+      `).join('');
+      if (currentVal) {
+        select.value = currentVal;
+      }
+    }
+
+    // Live Search Handlers
     function handleBreedSearch(val) {
       currentBreedSearch = val.trim().toLowerCase();
       const clearBtn = document.getElementById('clear-search-btn');
@@ -1423,32 +1587,26 @@
       renderServices();
     }
 
-    // Populate Service Select Dropdown in Booking Form
-    function populateServiceDropdown() {
-      const select = document.getElementById('service-select');
-      const prevVal = select.value;
-      select.innerHTML = servicesData.map((srv) => `
-        <option value="${srv.id}">${srv.title[currentLang]} — ${srv.duration} (${srv.price[currentLang]})</option>
-      `).join('');
-      if (prevVal) select.value = prevVal;
-    }
-
-    // Pre-fill Booking Form when user clicks "Book" on a Breed/Service Card
+    // Pre-fill Booking Form when user clicks "Umów / Book" on any Card
     function selectServiceForBooking(serviceId) {
-      const select = document.getElementById('service-select');
-      select.value = serviceId;
-
-      const selectedSrv = servicesData.find((s) => s.id === serviceId);
-      if (selectedSrv) {
-        // Sync dog size dropdown automatically
-        document.getElementById('dog-size').value = selectedSrv.sizeValue;
-        // Pre-fill dog breed field if empty and it's a specific breed
-        const dogInput = document.getElementById('dog-info');
-        if (!dogInput.value.trim() && selectedSrv.category !== 'addons') {
-          dogInput.value = selectedSrv.title[currentLang];
-        }
+      const select = document.getElementById('serviceSelect');
+      if (select) {
+        select.value = serviceId;
       }
 
+      const matchedOpt = dropdownOptionsData.find((o) => o.id === serviceId);
+      if (matchedOpt) {
+        document.getElementById('dog-size').value = matchedOpt.sizeValue;
+      }
+
+      const selectedSrv = servicesData.find((s) => s.id === serviceId);
+      const dogInput = document.getElementById('dog-info');
+      if (selectedSrv && !dogInput.value.trim() && selectedSrv.category !== 'addons') {
+        dogInput.value = selectedSrv.title[currentLang];
+      }
+
+      // Ensure form is visible if confirmation was previously shown
+      resetBookingForm();
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
       showToast(i18n[currentLang].serviceSelectedToast);
     }
@@ -1463,7 +1621,7 @@
       grid.innerHTML = filtered.map((item) => `
         <div
           onclick="openLightbox(${item.id})"
-          class="group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-lavender-200 shadow-cozy hover:-translate-y-1 transition-all"
+          class="group cursor-pointer bg-cream-card rounded-3xl overflow-hidden border border-lavender-200 shadow-cozy hover:-translate-y-1 transition-all"
         >
           <div class="relative aspect-[4/3] overflow-hidden bg-lavender-100">
             <img
@@ -1491,9 +1649,9 @@
       currentGalleryFilter = cat;
       document.querySelectorAll('.gallery-tab').forEach((btn) => {
         if (btn.getAttribute('data-gfilter') === cat) {
-          btn.className = 'gallery-tab active px-5 py-2 rounded-full text-sm font-bold transition-all bg-plum text-white shadow-sm';
+          btn.className = 'gallery-tab active px-5 py-2 rounded-full text-sm font-bold transition-all bg-plum text-white shadow-sm cursor-pointer';
         } else {
-          btn.className = 'gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream text-plum border border-lavender-200 hover:bg-lavender-100';
+          btn.className = 'gallery-tab px-5 py-2 rounded-full text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100 cursor-pointer';
         }
       });
       renderGallery();
@@ -1514,7 +1672,7 @@
       document.getElementById('lightbox-modal').classList.add('hidden');
     }
 
-    // Booking Form Submission & WhatsApp Pre-fill
+    // Booking Form Submission: Direct WhatsApp Open + Confirmation Card + Copy Fallback
     function handleBookingSubmit(e) {
       e.preventDefault();
 
@@ -1523,7 +1681,7 @@
       const dog = document.getElementById('dog-info').value.trim();
       const sizeEl = document.getElementById('dog-size');
       const sizeText = sizeEl.options[sizeEl.selectedIndex].text;
-      const srvEl = document.getElementById('service-select');
+      const srvEl = document.getElementById('serviceSelect');
       const srvText = srvEl.options[srvEl.selectedIndex].text;
       const isFirstVisit = document.getElementById('first-visit-check').checked;
       const dateVal = document.getElementById('pref-date').value || (currentLang === 'pl' ? 'Dowolny najbliższy' : 'Earliest available');
@@ -1531,16 +1689,35 @@
       const timeText = timeEl.options[timeEl.selectedIndex].text;
       const notes = document.getElementById('booking-notes').value.trim();
 
-      const summary = currentLang === 'pl'
+      latestBookingSummary = currentLang === 'pl'
         ? `Cześć Cookie's Corner! 🐾 Chcę umówić wizytę:\n• Opiekun: ${name} (${phone})\n• Piesek: ${dog} — ${sizeText}\n• Usługa: ${srvText}\n• Pierwsza wizyta (Promo): ${isFirstVisit ? 'TAK ✨' : 'Nie'}\n• Termin: ${dateVal}, ${timeText}${notes ? `\n• Uwagi: ${notes}` : ''}`
         : `Hi Cookie's Corner! 🐾 I'd like to book an appointment:\n• Owner: ${name} (${phone})\n• Pup: ${dog} — ${sizeText}\n• Service: ${srvText}\n• First Visit Promo: ${isFirstVisit ? 'YES ✨' : 'No'}\n• Preferred Slot: ${dateVal}, ${timeText}${notes ? `\n• Notes: ${notes}` : ''}`;
 
-      document.getElementById('booking-summary-text').textContent = summary;
-      const waUrl = `https://wa.me/48690768000?text=${encodeURIComponent(summary)}`;
-      document.getElementById('confirm-whatsapp-link').href = waUrl;
+      const waUrl = `https://wa.me/48690768000?text=${encodeURIComponent(latestBookingSummary)}`;
 
+      // Update confirmation UI
+      document.getElementById('booking-summary-text').textContent = latestBookingSummary;
+      document.getElementById('confirm-whatsapp-link').href = waUrl;
       document.getElementById('booking-form').classList.add('hidden');
       document.getElementById('booking-confirmation').classList.remove('hidden');
+
+      // Open WhatsApp immediately inside the user's submit click gesture
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyBookingMessage() {
+      if (!latestBookingSummary) return;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = latestBookingSummary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang].copiedMsgToast);
+      } catch (err) {
+        showToast(latestBookingSummary);
+      }
+      document.body.removeChild(tempInput);
     }
 
     function resetBookingForm() {
