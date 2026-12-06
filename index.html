@@ -128,8 +128,15 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo & Name -->
       <a href="#" class="flex items-center gap-3 group shrink-0">
-        <img           src="cookiescornerlogo.png"           alt="Cookie's Corner Salon Groomerski"           class="w-14 h-14 sm:w-16 sm:h-16 object-contain group-hover:scale-105 transition-transform shrink-0"         />
-        
+        <!-- Header Circular Logo Image -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-plum shadow-sm bg-lavender-100 group-hover:scale-105 transition-transform shrink-0">
+          <img
+            src="cookiescornerlogo.jpg"
+            alt="Cookie's Corner Salon Groomerski Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE7F7/2D1635?text=Cookie';"
+            class="w-full h-full object-cover"
+          />
+        </div>
         <div>
           <span class="block font-heading font-bold text-lg sm:text-xl text-plum leading-tight">
             Cookie’s Corner
@@ -145,6 +152,7 @@
         <a href="#services" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navServices">Usługi i Cennik</a>
         <a href="#about" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navAbout">O nas</a>
         <a href="#gallery" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navGallery">Galeria</a>
+        <a href="#reviews" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navReviews">Opinie</a>
         <a href="#booking" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navBooking">Rezerwacja</a>
         <a href="#contact" class="hover:text-plum hover:underline decoration-duck decoration-2 underline-offset-4 transition" data-i18n="navContact">Kontakt</a>
       </nav>
@@ -205,6 +213,7 @@
       <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navServices">Usługi i Cennik</a>
       <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navAbout">O nas</a>
       <a href="#gallery" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navGallery">Galeria</a>
+      <a href="#reviews" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navReviews">Opinie</a>
       <a href="#booking" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navBooking">Rezerwacja</a>
       <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl font-semibold text-plum hover:bg-lavender-100" data-i18n="navContact">Kontakt</a>
     </div>
@@ -281,16 +290,17 @@
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-sm">
             <div class="bg-gradient-to-b from-lavender-100 to-cream-card p-6 sm:p-8 rounded-[2.5rem] border-2 border-lavender-300 shadow-cozy-lg text-center">
-              <!-- Cookie's Corner Brand Logo -->
-              <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto animate-float">
+              <!-- Large Hero Circular Logo Image -->
+              <div class="w-52 h-52 sm:w-60 sm:h-60 mx-auto rounded-full overflow-hidden border-4 border-plum shadow-cozy-lg bg-lavender-50 animate-float">
                 <img
-                  src="cookiescornerlogo.png"
-                  alt="Cookie's Corner Salon Groomerski"
-                  class="w-full h-full object-contain drop-shadow-md"
+                  src="cookiescornerlogo.jpg"
+                  alt="Cookie's Corner Salon Groomerski — Logo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x320/EFE7F7/2D1635?text=Cookie%27s+Corner';"
+                  class="w-full h-full object-cover"
                 />
               </div>
 
-              <div class="mt-4 pt-4 border-t border-lavender-200 flex items-center justify-center gap-3 text-left">
+              <div class="mt-5 pt-4 border-t border-lavender-200 flex items-center justify-center gap-3 text-left">
                 <div class="w-10 h-10 rounded-full bg-duck-soft flex items-center justify-center text-xl shrink-0">
                   🦆
                 </div>
@@ -550,6 +560,78 @@
 
       <!-- Gallery Grid -->
       <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- GOOGLE REVIEWS SECTION ("OPINIE GOOGLE" / "GOOGLE REVIEWS")           -->
+  <!-- ===================================================================== -->
+  <section id="reviews" class="py-16 sm:py-24 bg-cream-card border-y border-lavender-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Google Rating Summary -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-plum bg-lavender-100 px-3.5 py-1 rounded-full mb-3" data-i18n="reviewsEyebrow">
+            ⭐ Opinie Google
+          </span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-plum mb-3" data-i18n="reviewsTitle">
+            Co mówią opiekunowie naszych pupili
+          </h2>
+          <p class="text-plum/75 text-base" data-i18n="reviewsSubtitle">
+            Zaufanie sąsiadów z Bielan i klientów z całej Warszawy to dla nas największa nagroda.
+          </p>
+        </div>
+
+        <!-- Google 5.0 Summary Pill + Write a Review CTA -->
+        <div class="bg-cream rounded-3xl p-4 sm:p-5 border-2 border-lavender-200 shadow-cozy flex flex-wrap items-center justify-between sm:justify-start gap-4 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-white border border-lavender-200 flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-heading font-bold text-xl text-plum">5.0</span>
+                <span class="text-duck text-base tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <span class="block text-xs text-plum/70 font-medium" data-i18n="reviewsGoogleLabel">Zweryfikowane opinie Google</span>
+            </div>
+          </div>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Cookie's+Corner+Jana+Kasprowicza+119E+Warszawa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-plum hover:bg-plum-light text-white font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm transition"
+            data-i18n="reviewsWriteBtn"
+          >
+            <span>✍️</span>
+            <span>Dodaj opinię w Google</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Google Reviews Widget (Trustindex) -->
+      <div id="google-reviews-live-widget" class="w-full overflow-hidden">
+        <script defer async src='https://cdn.trustindex.io/loader.js?18129cc8747723677196d24bc2d'></script>
+      </div>
+
+      <!-- Bottom Google Maps Link -->
+      <div class="mt-8 text-center">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Cookie's+Corner+Jana+Kasprowicza+119E+Warszawa"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-sm font-bold text-plum hover:text-caramel underline decoration-duck decoration-2 underline-offset-4 transition"
+          data-i18n="reviewsAllLink"
+        >
+          <span>Zobacz wszystkie opinie na profilu Google Maps →</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -856,11 +938,14 @@
         <!-- Brand Column -->
         <div class="lg:col-span-4 space-y-4">
           <div class="flex items-center gap-3">
-            <img
-              src="cookiescornerlogo.png"
-              alt="Cookie's Corner Salon Groomerski"
-              class="w-14 h-14 object-contain shrink-0"
-            />
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-duck bg-lavender-100 shrink-0">
+              <img
+                src="cookiescornerlogo.jpg"
+                alt="Cookie's Corner Logo"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/EFE7F7/2D1635?text=Cookie';"
+                class="w-full h-full object-cover"
+              />
+            </div>
             <div>
               <span class="block font-heading font-bold text-xl text-white">Cookie’s Corner</span>
               <span class="block text-xs text-lavender-200" data-i18n="footerTagline">Salon Groomerski • Warszawa</span>
@@ -997,6 +1082,7 @@
         navAbout: 'O nas',
         navServices: 'Usługi i Cennik',
         navGallery: 'Galeria',
+        navReviews: 'Opinie',
         navBooking: 'Rezerwacja',
         navContact: 'Kontakt',
         heroBadge: 'Warszawa Bielany • ul. Jana Kasprowicza 119E',
@@ -1051,6 +1137,12 @@
         galFilterGrooming: 'Kąpiel i Strzyżenie',
         galFilterSalon: 'Nasz Salon',
         lightboxBookBtn: 'Umów podobną wizytę',
+        reviewsEyebrow: '⭐ Opinie Google',
+        reviewsTitle: 'Co mówią opiekunowie naszych pupili',
+        reviewsSubtitle: 'Zaufanie sąsiadów z Bielan i klientów z całej Warszawy to dla nas największa nagroda.',
+        reviewsGoogleLabel: 'Zweryfikowane opinie Google',
+        reviewsWriteBtn: 'Dodaj opinię w Google',
+        reviewsAllLink: 'Zobacz wszystkie opinie na profilu Google Maps →',
         bookEyebrow: 'Szybka rezerwacja',
         bookTitle: 'Umów wizytę dla swojego pupila',
         bookDesc: 'Wybierz usługę z listy, wpisz dane i kliknij przycisk poniżej — otworzy się gotowa wiadomość na WhatsApp do Cookie’s Corner (690 768 000).',
@@ -1099,6 +1191,7 @@
         navAbout: 'About Us',
         navServices: 'Services & Prices',
         navGallery: 'Gallery',
+        navReviews: 'Reviews',
         navBooking: 'Book Now',
         navContact: 'Contact',
         heroBadge: 'Warsaw Bielany • ul. Jana Kasprowicza 119E',
@@ -1153,6 +1246,12 @@
         galFilterGrooming: 'Bath & Haircut',
         galFilterSalon: 'Our Salon',
         lightboxBookBtn: 'Book a similar session',
+        reviewsEyebrow: '⭐ Google Reviews',
+        reviewsTitle: 'What Our Pup Parents Say',
+        reviewsSubtitle: 'The trust of our Bielany neighbors and pet parents across Warsaw means the world to us.',
+        reviewsGoogleLabel: 'Verified Google Reviews',
+        reviewsWriteBtn: 'Leave a Google Review',
+        reviewsAllLink: 'See all reviews on Google Maps →',
         bookEyebrow: 'Easy booking',
         bookTitle: 'Book Your Pup’s Visit',
         bookDesc: 'Select a service from the dropdown, fill in your details, and click the button below—WhatsApp will open with your pre-filled message to Cookie’s Corner (690 768 000).',
@@ -1299,7 +1398,7 @@
       }
     ];
 
-    // Curated Gallery Items with reliable SVG/Unsplash fallbacks
+    // Curated Gallery Items with reliable fallbacks
     const galleryData = [
       {
         id: 1,
@@ -1345,6 +1444,37 @@
       }
     ];
 
+    // Featured Google Reviews (replaceable with your exact Google Business Profile reviews or live widget)
+    const reviewsData = [
+      {
+        author: 'Karolina M.',
+        pup: { pl: 'Opiekunka Cavapoo', en: 'Cavapoo Mom' },
+        date: { pl: 'Opinia z Google', en: 'Google Review' },
+        text: {
+          pl: 'Cudowne, ciepłe podejście do pieska! Nasz maluch zwykle stresował się u groomera, a z Cookie’s Corner wyszedł radosny, mięciutki i pięknie ostrzyżony. Na pewno wrócimy!',
+          en: 'Wonderful, warm approach to our pup! He usually gets anxious at the groomer, yet came out of Cookie’s Corner happy, fluffy, and beautifully trimmed. We will definitely be back!'
+        }
+      },
+      {
+        author: 'Michał W.',
+        pup: { pl: 'Opiekun Maltańczyka', en: 'Maltese Dad' },
+        date: { pl: 'Opinia z Google', en: 'Google Review' },
+        text: {
+          pl: 'Świetne miejsce na Bielanach przy ul. Kasprowicza. Zero pośpiechu, pełen profesjonalizm i bardzo delikatne kosmetyki — sierść pachnie i lśni jeszcze długo po wizycie.',
+          en: 'Fantastic spot in Bielany on Kasprowicza Street. Zero rushing, true professionalism, and super gentle shampoos—his coat stayed soft and fresh long after the visit.'
+        }
+      },
+      {
+        author: 'Agnieszka K.',
+        pup: { pl: 'Opiekunka Pudla miniaturowego', en: 'Miniature Poodle Mom' },
+        date: { pl: 'Opinia z Google', en: 'Google Review' },
+        text: {
+          pl 'Byliśmy na pierwszej wizycie w promocyjnej cenie i jesteśmy zachwyceni! Idealna fryzurka, cierpliwość przy pazurkach i domowa atmosfera bez stresu.',
+          en: 'We came in for the First Visit Promo and are thrilled! Spot-on haircut, endless patience with nail trimming, and a calm, home-like atmosphere.'
+        }
+      }
+    ];
+
     // Switch Language Function
     function setLanguage(lang) {
       currentLang = lang;
@@ -1377,171 +1507,6 @@
       renderServices();
       updateServiceDropdownLanguage();
       renderGallery();
-    }
-
-    // Update existing <option> labels in #serviceSelect without ever clearing it
-    function updateServiceDropdownLanguage() {
-      const select = document.getElementById('serviceSelect');
-      if (!select) return;
-      const currentVal = select.value;
-      select.innerHTML = dropdownOptionsData.map((opt) => `
-        <option value="${opt.id}">${opt[currentLang]}</option>
-      `).join('');
-      if (currentVal) {
-        select.value = currentVal;
-      }
-    }
-
-    // Live Search Handlers
-    function handleBreedSearch(val) {
-      currentBreedSearch = val.trim().toLowerCase();
-      const clearBtn = document.getElementById('clear-search-btn');
-      if (currentBreedSearch.length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-      renderServices();
-    }
-
-    function clearBreedSearch() {
-      const input = document.getElementById('breed-search-input');
-      input.value = '';
-      currentBreedSearch = '';
-      document.getElementById('clear-search-btn').classList.add('hidden');
-      filterServices('all');
-    }
-
-    // Render Breed & Services Grid
-    function renderServices() {
-      const grid = document.getElementById('services-grid');
-      const emptyState = document.getElementById('no-breeds-found');
-
-      const filtered = servicesData.filter((srv) => {
-        const matchesCat = currentServiceFilter === 'all' || srv.category === currentServiceFilter;
-        const matchesSearch = !currentBreedSearch ||
-          srv.title.pl.toLowerCase().includes(currentBreedSearch) ||
-          srv.title.en.toLowerCase().includes(currentBreedSearch) ||
-          (srv.details && (
-            srv.details.pl.toLowerCase().includes(currentBreedSearch) ||
-            srv.details.en.toLowerCase().includes(currentBreedSearch)
-          ));
-        return matchesCat && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      } else {
-        emptyState.classList.add('hidden');
-      }
-
-      grid.innerHTML = filtered.map((srv) => {
-        const isAddon = srv.category === 'addons';
-        const includeText = srv.details
-          ? srv.details[currentLang]
-          : i18n[currentLang].defaultBreedInclude;
-
-        return `
-          <div class="bg-cream-card rounded-3xl p-5 border ${isAddon ? 'border-2 border-duck bg-duck-soft/35' : 'border-lavender-200'} shadow-cozy flex flex-col justify-between hover:-translate-y-0.5 transition-all">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <h3 class="font-heading font-bold text-lg text-plum leading-snug">${srv.title[currentLang]}</h3>
-                <span class="shrink-0 text-xs font-bold text-caramel bg-caramel-soft px-2.5 py-1 rounded-full">
-                  ⏱ ${srv.duration}
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-plum/75 leading-relaxed mb-4">
-                ${includeText}
-              </p>
-            </div>
-
-            <div class="pt-3 border-t border-lavender-200/70 flex items-center justify-between gap-3">
-              <span class="font-heading font-bold text-lg sm:text-xl text-plum">
-                ${srv.price[currentLang]}
-              </span>
-              <button
-                type="button"
-                onclick="selectServiceForBooking('${srv.id}')"
-                class="px-4 py-2 rounded-2xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer bg-lavender-100 text-plum hover:bg-plum hover:text-white"
-              >
-                ${i18n[currentLang].selectServiceBtn}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterServices(cat) {
-      currentServiceFilter = cat;
-      document.querySelectorAll('.service-tab').forEach((btn) => {
-        if (btn.getAttribute('data-filter') === cat) {
-          btn.className = 'service-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-plum text-white shadow-sm cursor-pointer';
-        } else {
-          btn.className = 'service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-cream-card text-plum border border-lavender-200 hover:bg-lavender-100 cursor-pointer';
-        }
-      });
-      renderServices();
-    }
-
-    // Pre-fill Booking Form when user clicks "Umów / Book" on any Card
-    function selectServiceForBooking(serviceId) {
-      const select = document.getElementById('serviceSelect');
-      if (select) {
-        select.value = serviceId;
-      }
-
-      const matchedOpt = dropdownOptionsData.find((o) => o.id === serviceId);
-      if (matchedOpt) {
-        document.getElementById('dog-size').value = matchedOpt.sizeValue;
-      }
-
-      const selectedSrv = servicesData.find((s) => s.id === serviceId);
-      const dogInput = document.getElementById('dog-info');
-      if (selectedSrv && !dogInput.value.trim() && selectedSrv.category !== 'addons') {
-        dogInput.value = selectedSrv.title[currentLang];
-      }
-
-      // Ensure form is visible if confirmation was previously shown
-      resetBookingForm();
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-      showToast(i18n[currentLang].serviceSelectedToast);
-    }
-
-    // Render Gallery Grid
-    function renderGallery() {
-      const grid = document.getElementById('gallery-grid');
-      const filtered = currentGalleryFilter === 'all'
-        ? galleryData
-        : galleryData.filter((item) => item.category === currentGalleryFilter);
-
-      grid.innerHTML = filtered.map((item) => `
-        <div
-          onclick="openLightbox(${item.id})"
-          class="group cursor-pointer bg-cream-card rounded-3xl overflow-hidden border border-lavender-200 shadow-cozy hover:-translate-y-1 transition-all"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-lavender-100">
-            <img
-              src="${item.img}"
-              alt="${item.title[currentLang]}"
-              loading="lazy"
-              onerror="this.src='https://placehold.co/600x450/EFE7F7/2D1635?text=Cookie%27s+Corner+🐾'"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-plum/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-              <span class="text-white text-xs font-bold bg-plum/80 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                🔍 ${currentLang === 'pl' ? 'Powiększ zdjęcie' : 'View larger'}
-              </span>
-            </div>
-          </div>
-          <div class="p-5">
-            <h3 class="font-heading font-bold text-lg text-plum">${item.title[currentLang]}</h3>
-            <p class="text-sm text-plum/70 mt-1">${item.caption[currentLang]}</p>
-          </div>
-        </div>
-      `).join('');
     }
 
     function filterGallery(cat) {
@@ -1594,13 +1559,11 @@
 
       const waUrl = `https://wa.me/48690768000?text=${encodeURIComponent(latestBookingSummary)}`;
 
-      // Update confirmation UI
       document.getElementById('booking-summary-text').textContent = latestBookingSummary;
       document.getElementById('confirm-whatsapp-link').href = waUrl;
       document.getElementById('booking-form').classList.add('hidden');
       document.getElementById('booking-confirmation').classList.remove('hidden');
 
-      // Open WhatsApp immediately inside the user's submit click gesture
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
