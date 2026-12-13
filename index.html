@@ -3,102 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie’s Corner — Świąteczna pielęgnacja i spacery • Bielany, Warszawa</title>
+  <title>Cookie’s Corner — Świąteczny Grooming & Rezerwacje | Warszawa Bielany</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Fraunces', 'serif'],
-          },
           colors: {
             cream: '#FAF6F0',
-            parchment: '#F3ECE1',
-            ink: '#221C1A',
-            pine: '#1E4635',
-            pineDeep: '#133024',
-            berry: '#8B2635',
-            plum: '#4A1942',
-            toffee: '#8C5327',
-            gold: '#D4A359',
+            ivory: '#FFFDF9',
+            pine: '#1E463A',
+            pineDeep: '#133027',
+            berry: '#8F2D3B',
+            gold: '#C89B3C',
+            ink: '#1E2421'
           },
-        },
-      },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
     };
   </script>
   <style>
-    @keyframes snowfall {
-      0% {
-        transform: translateY(-12vh) translateX(0);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.75;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(105vh) translateX(24px);
-        opacity: 0;
-      }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FAF6F0;
+      color: #1E2421;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    /* Gentle snowfall overlay that never blocks clicks */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
     }
     .snowflake {
-      position: fixed;
-      top: -12vh;
-      pointer-events: none;
-      z-index: 30;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(19, 48, 36, 0.25);
-      animation-name: snowfall;
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 4px rgba(19, 48, 39, 0.25);
+      user-select: none;
+      animation-name: snowFall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
     }
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -12px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
   </style>
 </head>
-<body class="bg-cream text-ink font-sans antialiased overflow-x-hidden selection:bg-gold/30">
-  <!-- Gentle Snowflakes Layer -->
+<body class="bg-cream text-ink antialiased selection:bg-pine selection:text-white">
+  <!-- Decorative Snowfall Layer -->
   <div id="snow-layer" aria-hidden="true"></div>
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-pine/15">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur border-b border-pine/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
       <a href="#top" class="flex items-center gap-2.5 min-w-0">
-        <span class="w-9 h-9 rounded-2xl bg-pine text-cream flex items-center justify-center font-display font-bold text-lg shrink-0">
-          🐾
+        <span class="w-9 h-9 rounded-xl bg-pine text-ivory flex items-center justify-center font-display font-bold text-base shrink-0 shadow-sm">
+          CC
         </span>
         <div class="truncate">
-          <span class="font-display font-bold text-lg sm:text-xl text-pineDeep tracking-tight">Cookie’s Corner</span>
-          <span class="hidden sm:inline text-xs text-ink/60 ml-1.5">Bielany</span>
+          <span class="font-display font-bold text-base sm:text-lg text-pineDeep tracking-tight">Cookie’s Corner</span>
+          <span class="hidden sm:inline text-xs text-ink/60 ml-1.5">• Bielany</span>
         </div>
       </a>
 
+      <!-- Center Section Links (Desktop) -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-ink/80">
-        <a href="#services" class="hover:text-pine transition" data-i18n="navServices">Usługi i cennik</a>
         <a href="#invitation" class="hover:text-pine transition" data-i18n="navInvitation">Zaproszenie</a>
-        <a href="#booking-form" class="hover:text-pine transition" data-i18n="navBooking">Rezerwacja</a>
+        <a href="#reviews" class="hover:text-pine transition" data-i18n="navReviews">Opinie</a>
+        <a href="#booking" class="hover:text-pine transition" data-i18n="navBooking">Rezerwacja</a>
       </nav>
 
+      <!-- Language Switcher + Primary CTA -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <div class="inline-flex items-center bg-parchment border border-pine/20 rounded-full p-0.5 text-xs font-bold">
+        <div class="inline-flex rounded-full bg-cream border border-pine/20 p-0.5 text-xs font-bold" role="group" aria-label="Language switcher">
           <button
-            id="lang-pl-btn"
             type="button"
+            id="btn-lang-pl"
             onclick="setLanguage('pl')"
-            class="px-2.5 py-1 rounded-full bg-pine text-cream transition cursor-pointer"
+            class="px-2.5 py-1 rounded-full bg-pine text-white transition cursor-pointer"
           >
             PL
           </button>
           <button
-            id="lang-en-btn"
             type="button"
+            id="btn-lang-en"
             onclick="setLanguage('en')"
-            class="px-2.5 py-1 rounded-full text-ink/75 hover:text-pine transition cursor-pointer"
+            class="px-2.5 py-1 rounded-full text-pineDeep hover:bg-pine/10 transition cursor-pointer"
           >
             EN
           </button>
@@ -109,11 +126,10 @@
           href="https://cal.com/cookies-corner-2a0fjh"
           target="_blank"
           rel="noopener noreferrer"
-          onclick="return handleCalendarClick(event, 'overview')"
-          class="bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition"
-          data-i18n="navBookBtn"
+          class="inline-flex items-center gap-1.5 rounded-full bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 shadow-sm transition"
         >
-          Book now
+          <span data-i18n="navCta">Zapisz pupila</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -121,840 +137,625 @@
 
   <main id="top">
     <!-- Hero Section -->
-    <section class="relative py-10 sm:py-16 lg:py-20 bg-gradient-to-b from-parchment/80 via-cream to-cream border-b border-pine/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 bg-white border border-pine/15 text-pine px-3.5 py-1.5 rounded-full text-xs font-bold shadow-2xs">
-            <span>❄️</span>
-            <span data-i18n="heroBadge">Warszawa Bielany • Świąteczna edycja</span>
-          </div>
-
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-pineDeep leading-[1.12] tracking-tight" data-i18n="heroTitle">
-            Spokojna pielęgnacja i świąteczne spacery z Cookie i Toffee
-          </h1>
-
-          <p class="text-sm sm:text-base text-ink/80 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
-            Indywidualne podejście bez pośpiechu na warszawskich Bielanach. Zadbaj o świąteczny wygląd swojego psa lub zarezerwuj spokojny spacer w zimowej aurze.
-          </p>
-
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <a
-              id="hero-cal-link"
-              href="https://cal.com/cookies-corner-2a0fjh"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="return handleCalendarClick(event, 'overview')"
-              class="inline-flex items-center justify-center gap-2 bg-berry hover:bg-plum text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-md transition"
-              data-i18n="heroPrimaryCta"
-            >
-              Book now ↗
-            </a>
-            <a
-              href="#services"
-              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-parchment text-pine font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl border border-pine/20 transition"
-              data-i18n="heroSecondaryCta"
-            >
-              Zobacz usługi
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 pt-2 text-xs sm:text-sm">
-            <div class="bg-white/90 rounded-2xl p-3 border border-pine/10">
-              <div class="font-bold text-pine" data-i18n="stat1Title">1 na 1</div>
-              <div class="text-ink/70 text-xs" data-i18n="stat1Desc">Bez klatek i pośpiechu</div>
+    <section class="relative py-10 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Hero Copy & Quick Price Cards -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-berry/10 border border-berry/20 text-berry px-3.5 py-1 text-xs font-bold tracking-wide">
+              <span>❄️</span>
+              <span data-i18n="heroBadge">Warszawa Bielany • Jana Kasprowicza 119E</span>
             </div>
-            <div class="bg-white/90 rounded-2xl p-3 border border-pine/10">
-              <div class="font-bold text-pine" data-i18n="stat2Title">Bielany</div>
-              <div class="text-ink/70 text-xs" data-i18n="stat2Desc">Salon i lokalne spacery</div>
+
+            <h1 id="hero-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.35rem] text-pineDeep leading-[1.08] tracking-tight">
+              Zapraszamy pieski na świąteczny grooming!
+            </h1>
+
+            <p id="hero-subtitle" class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl">
+              Nasi salonowi gospodarze — Cookie i Toffee — już w świątecznych sweterkach zapraszają wszystkie pieski na spokojną kąpiel, strzyżenie i pielęgnację przed Świętami.
+            </p>
+
+            <!-- First-Visit Price Highlights -->
+            <div class="grid sm:grid-cols-2 gap-3.5 max-w-xl">
+              <div class="bg-ivory rounded-2xl border border-pine/15 p-4 shadow-sm">
+                <div class="text-xs font-semibold text-ink/65" data-i18n="smallPriceLabel">Małe psy • 1. wizyta</div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-berry mt-1" data-i18n="smallPriceVal">100 zł</div>
+              </div>
+              <div class="bg-ivory rounded-2xl border border-pine/15 p-4 shadow-sm">
+                <div class="text-xs font-semibold text-ink/65" data-i18n="mediumPriceLabel">Średnie psy • 1. wizyta</div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-berry mt-1" data-i18n="mediumPriceVal">150 zł</div>
+              </div>
             </div>
-            <div class="bg-white/90 rounded-2xl p-3 border border-pine/10">
-              <div class="font-bold text-pine" data-i18n="stat3Title">PL / EN</div>
-              <div class="text-ink/70 text-xs" data-i18n="stat3Desc">Swobodna komunikacja</div>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                id="hero-cal-link"
+                href="https://www.cookiescorner.pl/#booking"
+                class="inline-flex items-center gap-2 rounded-full bg-pine hover:bg-pineDeep text-white font-bold text-sm sm:text-base px-6 py-3.5 shadow-md transition"
+              >
+                <span aria-hidden="true">🗓️</span>
+                <span data-i18n="bookNowBtn">Book now</span>
+              </a>
+              <a
+                href="#booking"
+                class="inline-flex items-center gap-2 rounded-full bg-ivory hover:bg-white text-pineDeep border border-pine/20 font-bold text-sm sm:text-base px-5 py-3.5 shadow-sm transition"
+                data-i18n="quickInquiryBtn"
+              >
+                Szybkie zapytanie poniżej
+              </a>
             </div>
           </div>
-        </div>
 
-        <!-- Festive Poster Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-lg border border-pine/15">
-            <img
-              id="festive-poster-img"
-              src="festive_grooming_pl.jpeg"
-              alt="Cookie's Corner świąteczna pielęgnacja psów"
-              onerror="this.onerror=null; this.src='https://placehold.co/640x800/1E4635/FAF6F0?text=Cookie%27s+Corner+%E2%9C%A8';"
-              class="w-full h-auto rounded-2xl object-cover"
-            />
-            <div class="mt-3 flex items-center justify-between gap-2 px-1 text-xs text-ink/70">
-              <span data-i18n="posterCaption">Gospodarze: Cookie & Toffee 🐾</span>
-              <span class="font-semibold text-pine">cookiescorner.pl</span>
+          <!-- Right Festive Poster & Letter Card -->
+          <div id="invitation" class="lg:col-span-5">
+            <div class="bg-ivory rounded-3xl border border-pine/15 shadow-lg overflow-hidden">
+              <div class="bg-cream border-b border-pine/10 p-3 sm:p-4">
+                <img
+                  id="festive-poster-img"
+                  src="festive_grooming_pl.jpeg"
+                  alt="Cookie’s Corner — Świąteczny grooming w Warszawie"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/FAF6F0/133027?text=Cookie%E2%80%99s+Corner+%E2%80%A2+Festive+Grooming';"
+                  class="w-full h-auto rounded-2xl object-cover shadow-sm"
+                />
+              </div>
+
+              <div class="p-5 sm:p-6 space-y-3 text-sm leading-relaxed text-ink/85">
+                <div class="font-display font-bold text-lg text-pineDeep" data-i18n="letterHeading">
+                  Świąteczny list od Cookie i Toffee
+                </div>
+                <p data-i18n="letterBody1">
+                  Witamy w Cookie’s Corner przy ul. Jana Kasprowicza 119E na warszawskich Bielanach! Dbamy o każdy ogonek w spokojnej, bezstresowej atmosferze — z ciepłą wodą, delikatnymi kosmetykami i mnóstwem cierpliwości.
+                </p>
+                <p data-i18n="letterBody2">
+                  Niezależnie od tego, czy Twój pupil wpada na odświeżenie przed świętami, czy na regularny spacer po Bielanach, czekamy na Was z otwartym sercem i ciepłym kocykiem.
+                </p>
+                <div class="pt-2 border-t border-pine/10 flex items-center justify-between text-xs font-semibold text-pine">
+                  <span data-i18n="hostsBadge">🐾 Gospodarze: Cookie & Toffee</span>
+                  <span>+48 690 768 000</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-berry" data-i18n="servicesEyebrow">
-            Oferta świąteczna
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl text-pineDeep mt-1" data-i18n="servicesTitle">
-            Wybierz usługę dla swojego pupila
-          </h2>
-          <p class="text-sm sm:text-base text-ink/75 mt-2" data-i18n="servicesSubtitle">
-            Każda wizyta dopasowana jest do temperamentu i kondycji sierści psa.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <!-- Small Dog Grooming -->
-          <article class="bg-white rounded-3xl p-6 border border-pine/15 shadow-sm flex flex-col justify-between">
+    <!-- Reviews & Salon Info Section -->
+    <section id="reviews" class="py-12 sm:py-16 bg-ivory border-y border-pine/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-cream rounded-3xl border border-pine/15 p-6 sm:p-8 shadow-sm space-y-6">
+          <!-- Header & 5.0 Rating Summary -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-pine bg-pine/10 px-3 py-1 rounded-full mb-4" data-i18n="s1Tag">
-                Pielęgnacja • Małe psy
+              <div class="text-xs font-bold uppercase tracking-wider text-berry" data-i18n="reviewsEyebrow">
+                Google Maps • Cookie’s Corner
               </div>
-              <h3 class="font-display font-bold text-xl text-pineDeep" data-i18n="s1Title">
-                Grooming — mały pies
-              </h3>
-              <p class="text-sm text-ink/75 mt-2 leading-relaxed" data-i18n="s1Desc">
-                Kąpiel, delikatne suszenie, rozczesywanie, strzyżenie lub trymowanie oraz pielęgnacja łap i pazurków w spokojnej atmosferze.
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-pineDeep mt-1" data-i18n="reviewsTitle">
+                Opinie z Google Maps
+              </h2>
+              <p class="text-xs sm:text-sm text-ink/70 mt-1">
+                Jana Kasprowicza 119E, 01-949 Warszawa
               </p>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-lg font-extrabold text-berry" data-i18n="s1Price">od 150 zł</div>
-                <div class="text-xs text-ink/60" data-i18n="s1Duration">ok. 90 min</div>
+            <div class="bg-ivory rounded-2xl border border-pine/15 px-5 py-3.5 text-left sm:text-right shrink-0">
+              <div class="flex items-center sm:justify-end gap-2">
+                <span class="font-display font-bold text-2xl text-pineDeep">5.0 / 5</span>
+                <span class="text-gold text-base tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="text-xs font-bold text-pine mt-0.5" data-i18n="reviewsCountText">z 2 opinii w Google Maps</div>
+            </div>
+          </div>
+
+          <!-- Displayed Real Reviews (PL & EN) -->
+          <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-pine/10">
+            <!-- Review 1: Panna Pollyanna -->
+            <article class="bg-ivory rounded-2xl border border-pine/15 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-pineDeep">Panna Pollyanna</span>
+                  <span class="text-gold text-sm tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
+                <p id="review-1-quote" class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                  Moja cavalierka wyszła czysta, pachnąca i pięknie wyczesana. Jestem bardzo zadowolona i polecam!
+                </p>
+              </div>
+              <div class="text-[11px] font-semibold text-ink/60" data-i18n="review1Meta">
+                Google Maps • 5.0 ★
+              </div>
+            </article>
+
+            <!-- Review 2: Dagmara Szanikowska -->
+            <article class="bg-ivory rounded-2xl border border-pine/15 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-pineDeep">Dagmara Szanikowska</span>
+                  <span class="text-gold text-sm tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
+                <p id="review-2-quote" class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+                  Super atmosfera, shitzu cudownie obcięty. Polecam
+                </p>
+              </div>
+              <div class="text-[11px] font-semibold text-ink/60" data-i18n="review2Meta">
+                Google Maps • 5.0 ★
+              </div>
+            </article>
+          </div>
+
+          <!-- Hours & Summary -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-pine/10 text-xs sm:text-sm text-ink/80">
+            <div class="bg-ivory rounded-2xl border border-pine/15 p-4 space-y-1">
+              <div class="font-bold text-pineDeep" data-i18n="hoursLabel">Godziny otwarcia</div>
+              <div data-i18n="hoursWeekday">Pon–Pt: 10:00–18:00</div>
+              <div data-i18n="hoursWeekend">Sob–Nd: 10:00–14:00</div>
+            </div>
+            <div class="bg-ivory rounded-2xl border border-pine/15 p-4 space-y-1.5">
+              <div class="font-bold text-pineDeep" data-i18n="reviewsSummaryTitle">Podsumowanie ocen w Google Maps</div>
+              <p data-i18n="reviewsNote">
+                Średnia ocena 5.0/5 na podstawie 2 opinii w Google Maps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Quick Inquiry Section -->
+    <section id="booking" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-ivory rounded-3xl border border-pine/15 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-berry" data-i18n="bookingEyebrow">
+                Rezerwacja i szybkie zapytanie
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-pineDeep mt-1" data-i18n="bookingTitle">
+                Wybierz usługę lub przygotuj wiadomość
+              </h2>
+            </div>
+
+            <a
+              id="overview-cal-link"
+              href="https://cal.com/cookies-corner-2a0fjh"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full bg-cream hover:bg-pine/10 text-pineDeep border border-pine/20 text-xs sm:text-sm font-bold px-4 py-2 transition self-start sm:self-auto"
+            >
+              <span data-i18n="allOptionsBtn">Wszystkie opcje kalendarza</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- 3 Service Cards -->
+          <div class="grid md:grid-cols-3 gap-4">
+            <!-- Small Dog Grooming -->
+            <div id="card-small" class="rounded-2xl border-2 border-pine bg-cream p-4 flex flex-col justify-between gap-4 transition">
+              <div>
+                <div class="text-xs font-bold text-berry" data-i18n="ovSmallSub">Małe psy • 100 zł</div>
+                <div class="font-display font-bold text-lg text-pineDeep mt-0.5" data-i18n="ovSmallTitle">Grooming — mały pies</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-pine/10">
+                <button
+                  type="button"
+                  onclick="selectService('small')"
+                  class="text-xs font-bold text-pineDeep hover:underline cursor-pointer"
+                  data-i18n="selectBtn"
+                >
+                  Wybierz →
+                </button>
                 <a
                   href="https://cal.com/cookies-corner-2a0fjh/secret"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onclick="return handleCalendarClick(event, 'small-groom')"
-                  class="bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition"
+                  class="rounded-full bg-pine hover:bg-pineDeep text-white text-xs font-bold px-3.5 py-1.5 transition"
                   data-i18n="bookNowBtn"
                 >
                   Book now
                 </a>
+              </div>
+            </div>
+
+            <!-- Medium Dog Grooming -->
+            <div id="card-medium" class="rounded-2xl border border-pine/15 bg-cream p-4 flex flex-col justify-between gap-4 transition">
+              <div>
+                <div class="text-xs font-bold text-berry" data-i18n="ovMediumSub">Średnie psy • 150 zł</div>
+                <div class="font-display font-bold text-lg text-pineDeep mt-0.5" data-i18n="ovMediumTitle">Grooming — średni pies</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-pine/10">
                 <button
                   type="button"
-                  onclick="selectServiceInForm('small-groom')"
-                  class="bg-plum hover:bg-berry text-white text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer"
+                  onclick="selectService('medium')"
+                  class="text-xs font-bold text-pineDeep hover:underline cursor-pointer"
                   data-i18n="selectBtn"
                 >
                   Wybierz →
                 </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Medium Dog Grooming -->
-          <article class="bg-white rounded-3xl p-6 border border-pine/15 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-pine bg-pine/10 px-3 py-1 rounded-full mb-4" data-i18n="s2Tag">
-                Pielęgnacja • Średnie psy
-              </div>
-              <h3 class="font-display font-bold text-xl text-pineDeep" data-i18n="s2Title">
-                Grooming — średni pies
-              </h3>
-              <p class="text-sm text-ink/75 mt-2 leading-relaxed" data-i18n="s2Desc">
-                Pełna pielęgnacja z przerwami na odpoczynek, dopasowana do gęstości podszerstka i wrażliwości psa na suszarkę lub zabiegi.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-lg font-extrabold text-berry" data-i18n="s2Price">od 190 zł</div>
-                <div class="text-xs text-ink/60" data-i18n="s2Duration">ok. 120 min</div>
-              </div>
-              <div class="flex items-center gap-2">
                 <a
                   href="https://cal.com/cookies-corner-2a0fjh/grooming-medium-dog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onclick="return handleCalendarClick(event, 'medium-groom')"
-                  class="bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition"
+                  class="rounded-full bg-pine hover:bg-pineDeep text-white text-xs font-bold px-3.5 py-1.5 transition"
                   data-i18n="bookNowBtn"
                 >
                   Book now
                 </a>
+              </div>
+            </div>
+
+            <!-- Bielany Dog Walk -->
+            <div id="card-walk" class="rounded-2xl border border-pine/15 bg-cream p-4 flex flex-col justify-between gap-4 transition">
+              <div>
+                <div class="text-xs font-bold text-berry" data-i18n="ovWalkSub">Bielany • Solo 1:1</div>
+                <div class="font-display font-bold text-lg text-pineDeep mt-0.5" data-i18n="ovWalkTitle">Spacer po Bielanach</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-pine/10">
                 <button
                   type="button"
-                  onclick="selectServiceInForm('medium-groom')"
-                  class="bg-plum hover:bg-berry text-white text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer"
+                  onclick="selectService('walk')"
+                  class="text-xs font-bold text-pineDeep hover:underline cursor-pointer"
                   data-i18n="selectBtn"
                 >
                   Wybierz →
                 </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bielany Dog Walk -->
-          <article class="bg-white rounded-3xl p-6 border border-pine/15 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-toffee bg-gold/20 px-3 py-1 rounded-full mb-4" data-i18n="s3Tag">
-                Spacery • Bielany
-              </div>
-              <h3 class="font-display font-bold text-xl text-pineDeep" data-i18n="s3Title">
-                Spacer na Bielanach
-              </h3>
-              <p class="text-sm text-ink/75 mt-2 leading-relaxed" data-i18n="s3Desc">
-                Indywidualny lub domowy spacer w okolicach Bielan z dbałością o bezpieczeństwo, smycz i oczyszczenie łap po zimowych ścieżkach.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-pine/10 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-lg font-extrabold text-berry" data-i18n="s3Price">od 65 zł</div>
-                <div class="text-xs text-ink/60" data-i18n="s3Duration">45–60 min</div>
-              </div>
-              <div class="flex items-center gap-2">
                 <a
-                  href="https://cal.com/cookies-corner-2a0fjh/dog-walk"
+                  href="https://cal.com/cookies-corner-2a0fjh/bielany-walk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onclick="return handleCalendarClick(event, 'bielany-walk')"
-                  class="bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition"
+                  class="rounded-full bg-pine hover:bg-pineDeep text-white text-xs font-bold px-3.5 py-1.5 transition"
                   data-i18n="bookNowBtn"
                 >
                   Book now
                 </a>
-                <button
-                  type="button"
-                  onclick="selectServiceInForm('bielany-walk')"
-                  class="bg-plum hover:bg-berry text-white text-xs font-bold px-3 py-2.5 rounded-xl transition cursor-pointer"
-                  data-i18n="selectBtn"
-                >
-                  Wybierz →
-                </button>
               </div>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Holiday Invitation Letter -->
-    <section id="invitation" class="py-12 sm:py-16 bg-parchment/70 border-y border-pine/10">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-pine/15">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-berry" data-i18n="invBadge">
-              Świąteczne zaproszenie
-            </span>
-            <span class="text-xs font-semibold text-ink/65" data-i18n="invSign">
-              Z ciepłymi pozdrowieniami — Cookie, Toffee i zespół
-            </span>
           </div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-pineDeep mb-4" data-i18n="invTitle">
-            Zimowy spokój, pachnąca sierść i czas razem
-          </h2>
-          <div class="space-y-3 text-sm sm:text-base text-ink/80 leading-relaxed">
-            <p data-i18n="invP1">
-              Grudzień w mieście potrafi być zabiegany, dlatego w Cookie’s Corner stawiamy na łagodne tempo, ciepłe ręczniki i pełne skupienie na komforcie Twojego psa.
-            </p>
-            <p data-i18n="invP2">
-              Niezależnie od tego, czy Twój pupil potrzebuje odświeżenia przed rodzinnymi spotkaniami, czy codziennego spaceru na Bielanach, możesz od razu wybrać dogodny termin w kalendarzu albo przygotować krótkie zgłoszenie poniżej.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Booking & Quick Inquiry Builder -->
-    <section id="booking-form" class="py-14 sm:py-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Form -->
-          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-pine/15 shadow-sm">
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-pineDeep" data-i18n="formTitle">
-              Rezerwacja i podsumowanie zgłoszenia
-            </h2>
-            <p class="text-sm text-ink/75 mt-1.5 mb-6" data-i18n="formSubtitle">
-              Wybierz usługę i preferowaną porę dnia, aby otworzyć kalendarz lub przygotować wiadomość.
-            </p>
+          <!-- Quick Inquiry Builder -->
+          <div class="pt-4 border-t border-pine/10 space-y-4">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label for="owner-input" class="block text-xs font-bold text-pineDeep mb-1" data-i18n="ownerLabel">
+                  Twoje imię / kontakt *
+                </label>
+                <input
+                  id="owner-input"
+                  type="text"
+                  placeholder="np. Anna / +48 600..."
+                  class="w-full rounded-xl bg-cream border border-pine/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pine"
+                />
+              </div>
 
-            <!-- 3-Service Overview Strip -->
-            <div class="grid sm:grid-cols-3 gap-2.5 mb-6">
+              <div>
+                <label for="dog-input" class="block text-xs font-bold text-pineDeep mb-1" data-i18n="dogLabel">
+                  Imię i wielkość psa
+                </label>
+                <input
+                  id="dog-input"
+                  type="text"
+                  placeholder="np. Cookie, mały pies"
+                  class="w-full rounded-xl bg-cream border border-pine/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pine"
+                />
+              </div>
+
+              <div>
+                <span class="block text-xs font-bold text-pineDeep mb-1" data-i18n="slotsLabel">Preferowana pora dnia</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-slot="10:00" onclick="selectSlot('10:00')" class="slot-btn px-3 py-2 rounded-xl text-xs font-bold bg-pine text-white cursor-pointer">10:00</button>
+                  <button type="button" data-slot="12:30" onclick="selectSlot('12:30')" class="slot-btn px-3 py-2 rounded-xl text-xs font-bold bg-cream text-pineDeep border border-pine/20 cursor-pointer">12:30</button>
+                  <button type="button" data-slot="15:00" onclick="selectSlot('15:00')" class="slot-btn px-3 py-2 rounded-xl text-xs font-bold bg-cream text-pineDeep border border-pine/20 cursor-pointer">15:00</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
               <a
+                id="selected-cal-btn"
                 href="https://cal.com/cookies-corner-2a0fjh/secret"
                 target="_blank"
                 rel="noopener noreferrer"
-                onclick="return handleCalendarClick(event, 'small-groom')"
-                class="p-3 rounded-2xl bg-cream hover:bg-parchment border border-pine/15 transition block"
+                class="inline-flex items-center gap-1.5 rounded-full bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-5 py-2.5 transition"
+                data-i18n="openSelectedCalBtn"
               >
-                <div class="text-xs font-extrabold text-pine" data-i18n="overviewSmall">Mały pies</div>
-                <div class="text-xs text-berry font-bold mt-0.5" data-i18n="bookNowArrow">Book now ↗</div>
+                Book now ↗
               </a>
-              <a
-                href="https://cal.com/cookies-corner-2a0fjh/grooming-medium-dog"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="return handleCalendarClick(event, 'medium-groom')"
-                class="p-3 rounded-2xl bg-cream hover:bg-parchment border border-pine/15 transition block"
+
+              <button
+                type="button"
+                onclick="prepareNote()"
+                class="rounded-full bg-berry hover:opacity-95 text-white text-xs sm:text-sm font-bold px-5 py-2.5 transition cursor-pointer"
+                data-i18n="prepareNoteBtn"
               >
-                <div class="text-xs font-extrabold text-pine" data-i18n="overviewMedium">Średni pies</div>
-                <div class="text-xs text-berry font-bold mt-0.5" data-i18n="bookNowArrow">Book now ↗</div>
-              </a>
-              <a
-                href="https://cal.com/cookies-corner-2a0fjh/dog-walk"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="return handleCalendarClick(event, 'bielany-walk')"
-                class="p-3 rounded-2xl bg-cream hover:bg-parchment border border-pine/15 transition block"
+                Przygotuj notatkę
+              </button>
+
+              <button
+                type="button"
+                onclick="copyBookingLink()"
+                class="rounded-full bg-cream hover:bg-pine/10 text-pineDeep border border-pine/20 text-xs sm:text-sm font-bold px-4 py-2.5 transition cursor-pointer"
+                data-i18n="copyLinkBtn"
               >
-                <div class="text-xs font-extrabold text-pine" data-i18n="overviewWalk">Spacer Bielany</div>
-                <div class="text-xs text-berry font-bold mt-0.5" data-i18n="bookNowArrow">Book now ↗</div>
-              </a>
+                Kopiuj link
+              </button>
             </div>
 
-            <form id="inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
-              <div>
-                <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-pine mb-1.5" data-i18n="labelService">
-                  Usługa
-                </label>
-                <select
-                  id="service-select"
-                  onchange="syncServiceCalUrl(this.value)"
-                  class="w-full rounded-xl border border-pine/20 bg-cream px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-pine"
-                >
-                  <option value="small-groom" data-i18n="optSmall">Grooming — mały pies</option>
-                  <option value="medium-groom" data-i18n="optMedium">Grooming — średni pies</option>
-                  <option value="bielany-walk" data-i18n="optWalk">Spacer na Bielanach</option>
-                </select>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="dog-name" class="block text-xs font-bold uppercase tracking-wider text-pine mb-1.5" data-i18n="labelDog">
-                    Imię i rasa psa
-                  </label>
-                  <input
-                    id="dog-name"
-                    type="text"
-                    placeholder="np. Burek, maltańczyk"
-                    class="w-full rounded-xl border border-pine/20 bg-cream px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-pine"
-                  />
-                </div>
-                <div>
-                  <label for="owner-contact" class="block text-xs font-bold uppercase tracking-wider text-pine mb-1.5" data-i18n="labelContact">
-                    Twój kontakt (telefon / e-mail)
-                  </label>
-                  <input
-                    id="owner-contact"
-                    type="text"
-                    placeholder="np. +48 600 000 000"
-                    class="w-full rounded-xl border border-pine/20 bg-cream px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-pine"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <span class="block text-xs font-bold uppercase tracking-wider text-pine mb-2" data-i18n="labelSlot">
-                  Preferowana godzina
-                </span>
-                <div id="time-slots-container" class="flex flex-wrap gap-2"></div>
-              </div>
-
-              <div>
-                <label for="visit-notes" class="block text-xs font-bold uppercase tracking-wider text-pine mb-1.5" data-i18n="labelNotes">
-                  Uwagi (np. wrażliwość na suszarkę, kołtuny, okolica spaceru)
-                </label>
-                <textarea
-                  id="visit-notes"
-                  rows="3"
-                  class="w-full rounded-xl border border-pine/20 bg-cream px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-pine"
-                ></textarea>
-              </div>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-                <button
-                  type="submit"
-                  class="bg-berry hover:bg-plum text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer"
-                  data-i18n="btnPrepare"
-                >
-                  Przygotuj podsumowanie zgłoszenia
-                </button>
-                <a
-                  id="form-cal-link"
-                  href="https://cal.com/cookies-corner-2a0fjh"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick="return handleCalendarClick(event, 'overview')"
-                  class="text-center bg-pine/10 hover:bg-pine/20 text-pine font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition"
-                  data-i18n="btnOpenCal"
-                >
-                  Book now ↗
-                </a>
-              </div>
-            </form>
-
-            <!-- Summary & Copy Output -->
-            <div id="summary-output" class="hidden mt-5 p-4 rounded-2xl bg-parchment border border-pine/15 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-pine" data-i18n="summaryHeading">
-                  Podsumowanie zgłoszenia
-                </span>
-                <button
-                  type="button"
-                  onclick="copySummaryText()"
-                  class="text-xs font-bold bg-white hover:bg-cream text-pine px-3 py-1.5 rounded-lg border border-pine/20 transition cursor-pointer"
-                  data-i18n="btnCopySummary"
-                >
-                  Kopiuj tekst
-                </button>
-              </div>
-              <pre id="summary-text" class="text-xs sm:text-sm text-ink whitespace-pre-wrap font-sans"></pre>
-            </div>
+            <div id="status-box" class="hidden rounded-2xl bg-cream border border-pine/20 p-4 text-xs sm:text-sm text-ink whitespace-pre-line"></div>
           </div>
-
-          <!-- Right Quick Booking Card -->
-          <aside class="lg:col-span-5 bg-pineDeep text-cream rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
-            <div>
-              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold" data-i18n="cardEyebrow">
-                Szybki kalendarz
-              </span>
-              <h3 class="font-display font-bold text-2xl mt-1" data-i18n="cardTitle">
-                Sprawdź wolne terminy
-              </h3>
-              <p class="text-sm text-cream/80 mt-2 leading-relaxed" data-i18n="cardDesc">
-                Przejrzyj wszystkie opcje na jednej stronie lub przejdź od razu do wybranej usługi.
-              </p>
-            </div>
-
-            <div class="bg-white/10 rounded-2xl p-4 space-y-2 text-xs">
-              <div class="text-cream/70" data-i18n="activeLinkLabel">Wybrany link rezerwacji:</div>
-              <div id="active-cal-url-text" class="font-mono text-gold break-all">
-                https://cal.com/cookies-corner-2a0fjh/secret
-              </div>
-              <div class="pt-1 flex flex-wrap gap-2">
-                <a
-                  id="panel-cal-link"
-                  href="https://cal.com/cookies-corner-2a0fjh"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick="return handleCalendarClick(event, 'overview')"
-                  class="inline-flex items-center gap-1 bg-gold hover:bg-amber-400 text-pineDeep font-bold px-3.5 py-2 rounded-xl transition"
-                  data-i18n="panelAllOptionsBtn"
-                >
-                  Book now — wszystkie opcje ↗
-                </a>
-                <button
-                  type="button"
-                  onclick="copyActiveCalLink()"
-                  class="bg-white/15 hover:bg-white/25 text-cream font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
-                  data-i18n="copyLinkBtn"
-                >
-                  Kopiuj link
-                </button>
-              </div>
-            </div>
-
-            <div id="cal-status-msg" class="hidden text-xs bg-white/15 text-cream rounded-xl p-3"></div>
-
-            <div class="border-t border-white/15 pt-4 text-xs text-cream/75 space-y-1">
-              <p data-i18n="locationNote">📍 Bielany, Warszawa • cookiescorner.pl</p>
-              <p data-i18n="hoursNote">🕒 Terminy ustalane zgodnie z dostępnością w kalendarzu.</p>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-parchment border-t border-pine/15 py-8 text-center text-xs sm:text-sm text-ink/70">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="font-display font-bold text-pine text-base">Cookie’s Corner</p>
-      <p class="mt-1" data-i18n="footerCopy">Świąteczna pielęgnacja i spacery z czułością • cookiescorner.pl</p>
+  <!-- Footer -->
+  <footer class="bg-pineDeep text-ivory/85 py-8 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <span class="font-display font-bold text-white">Cookie’s Corner</span>
+        <span class="mx-2">•</span>
+        <span>Jana Kasprowicza 119E, 01-949 Warszawa</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://cal.com/cookies-corner-2a0fjh" target="_blank" rel="noopener noreferrer" class="hover:text-white underline" data-i18n="footerCalLink">
+          Kalendarz rezerwacji
+        </a>
+        <span>© <span id="year-span">2026</span></span>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      // Primary booking anchor and per-service Cal.com endpoints
-      const BOOKING_PAGE_URL = 'https://www.cookiescorner.pl/#booking';
-      const CAL_URLS = {
+      const CAL_LINKS = {
         overview: 'https://cal.com/cookies-corner-2a0fjh',
-        'small-groom': 'https://cal.com/cookies-corner-2a0fjh/secret',
-        'medium-groom': 'https://cal.com/cookies-corner-2a0fjh/grooming-medium-dog',
-        'bielany-walk': 'https://cal.com/cookies-corner-2a0fjh/dog-walk',
+        small: 'https://cal.com/cookies-corner-2a0fjh/secret',
+        medium: 'https://cal.com/cookies-corner-2a0fjh/grooming-medium-dog',
+        walk: 'https://cal.com/cookies-corner-2a0fjh/bielany-walk'
       };
-
-      const TIME_SLOTS = ['09:30', '11:30', '14:00', '16:00', '17:30'];
 
       const TRANSLATIONS = {
         pl: {
-          navServices: 'Usługi i cennik',
           navInvitation: 'Zaproszenie',
+          navReviews: 'Opinie',
           navBooking: 'Rezerwacja',
-          navBookBtn: 'Book now',
-          heroBadge: 'Warszawa Bielany • Świąteczna edycja',
-          heroTitle: 'Spokojna pielęgnacja i świąteczne spacery z Cookie i Toffee',
-          heroSubtitle: 'Indywidualne podejście bez pośpiechu na warszawskich Bielanach. Zadbaj o świąteczny wygląd swojego psa lub zarezerwuj spokojny spacer w zimowej aurze.',
-          heroPrimaryCta: 'Book now ↗',
-          heroSecondaryCta: 'Zobacz usługi',
-          stat1Title: '1 na 1',
-          stat1Desc: 'Bez klatek i pośpiechu',
-          stat2Title: 'Bielany',
-          stat2Desc: 'Salon i lokalne spacery',
-          stat3Title: 'PL / EN',
-          stat3Desc: 'Swobodna komunikacja',
-          posterCaption: 'Gospodarze: Cookie & Toffee 🐾',
-          servicesEyebrow: 'Oferta świąteczna',
-          servicesTitle: 'Wybierz usługę dla swojego pupila',
-          servicesSubtitle: 'Każda wizyta dopasowana jest do temperamentu i kondycji sierści psa.',
-          s1Tag: 'Pielęgnacja • Małe psy',
-          s1Title: 'Grooming — mały pies',
-          s1Desc: 'Kąpiel, delikatne suszenie, rozczesywanie, strzyżenie lub trymowanie oraz pielęgnacja łap i pazurków w spokojnej atmosferze.',
-          s1Price: 'od 150 zł',
-          s1Duration: 'ok. 90 min',
-          s2Tag: 'Pielęgnacja • Średnie psy',
-          s2Title: 'Grooming — średni pies',
-          s2Desc: 'Pełna pielęgnacja z przerwami na odpoczynek, dopasowana do gęstości podszerstka i wrażliwości psa na suszarkę lub zabiegi.',
-          s2Price: 'od 190 zł',
-          s2Duration: 'ok. 120 min',
-          s3Tag: 'Spacery • Bielany',
-          s3Title: 'Spacer na Bielanach',
-          s3Desc: 'Indywidualny lub domowy spacer w okolicach Bielan z dbałością o bezpieczeństwo, smycz i oczyszczenie łap po zimowych ścieżkach.',
-          s3Price: 'od 65 zł',
-          s3Duration: '45–60 min',
+          navCta: 'Zapisz pupila',
+          heroBadge: 'Warszawa Bielany • Jana Kasprowicza 119E',
+          heroTitle: 'Zapraszamy pieski na świąteczny grooming!',
+          heroSubtitle: 'Nasi salonowi gospodarze — Cookie i Toffee — już w świątecznych sweterkach zapraszają wszystkie pieski na spokojną kąpiel, strzyżenie i pielęgnację przed Świętami.',
+          smallPriceLabel: 'Małe psy • 1. wizyta',
+          smallPriceVal: '100 zł',
+          mediumPriceLabel: 'Średnie psy • 1. wizyta',
+          mediumPriceVal: '150 zł',
           bookNowBtn: 'Book now',
+          quickInquiryBtn: 'Szybkie zapytanie poniżej',
+          letterHeading: 'Świąteczny list od Cookie i Toffee',
+          letterBody1: 'Witamy w Cookie’s Corner przy ul. Jana Kasprowicza 119E na warszawskich Bielanach! Dbamy o każdy ogonek w spokojnej, bezstresowej atmosferze — z ciepłą wodą, delikatnymi kosmetykami i mnóstwem cierpliwości.',
+          letterBody2: 'Niezależnie od tego, czy Twój pupil wpada na odświeżenie przed świętami, czy na regularny spacer po Bielanach, czekamy na Was z otwartym sercem i ciepłym kocykiem.',
+          hostsBadge: '🐾 Gospodarze: Cookie & Toffee',
+          reviewsEyebrow: 'Google Maps • Cookie’s Corner',
+          reviewsTitle: 'Opinie z Google Maps',
+          reviewsCountText: 'z 2 opinii w Google Maps',
+          review1Quote: 'Moja cavalierka wyszła czysta, pachnąca i pięknie wyczesana. Jestem bardzo zadowolona i polecam!',
+          review1Meta: 'Google Maps • 5.0 ★',
+          review2Quote: 'Super atmosfera, shitzu cudownie obcięty. Polecam',
+          review2Meta: 'Google Maps • 5.0 ★',
+          hoursLabel: 'Godziny otwarcia',
+          hoursWeekday: 'Pon–Pt: 10:00–18:00',
+          hoursWeekend: 'Sob–Nd: 10:00–14:00',
+          reviewsSummaryTitle: 'Podsumowanie ocen w Google Maps',
+          reviewsNote: 'Średnia ocena 5.0/5 na podstawie 2 opinii w Google Maps.',
+          bookingEyebrow: 'Rezerwacja i szybkie zapytanie',
+          bookingTitle: 'Wybierz usługę lub przygotuj wiadomość',
+          allOptionsBtn: 'Wszystkie opcje kalendarza',
+          ovSmallSub: 'Małe psy • 100 zł',
+          ovSmallTitle: 'Grooming — mały pies',
+          ovMediumSub: 'Średnie psy • 150 zł',
+          ovMediumTitle: 'Grooming — średni pies',
+          ovWalkSub: 'Bielany • Solo 1:1',
+          ovWalkTitle: 'Spacer po Bielanach',
           selectBtn: 'Wybierz →',
-          invBadge: 'Świąteczne zaproszenie',
-          invSign: 'Z ciepłymi pozdrowieniami — Cookie, Toffee i zespół',
-          invTitle: 'Zimowy spokój, pachnąca sierść i czas razem',
-          invP1: 'Grudzień w mieście potrafi być zabiegany, dlatego w Cookie’s Corner stawiamy na łagodne tempo, ciepłe ręczniki i pełne skupienie na komforcie Twojego psa.',
-          invP2: 'Niezależnie od tego, czy Twój pupil potrzebuje odświeżenia przed rodzinnymi spotkaniami, czy codziennego spaceru na Bielanach, możesz od razu wybrać dogodny termin w kalendarzu albo przygotować krótkie zgłoszenie poniżej.',
-          formTitle: 'Rezerwacja i podsumowanie zgłoszenia',
-          formSubtitle: 'Wybierz usługę i preferowaną porę dnia, aby otworzyć kalendarz lub przygotować wiadomość.',
-          overviewSmall: 'Mały pies',
-          overviewMedium: 'Średni pies',
-          overviewWalk: 'Spacer Bielany',
-          bookNowArrow: 'Book now ↗',
-          labelService: 'Usługa',
-          optSmall: 'Grooming — mały pies',
-          optMedium: 'Grooming — średni pies',
-          optWalk: 'Spacer na Bielanach',
-          labelDog: 'Imię i rasa psa',
-          labelContact: 'Twój kontakt (telefon / e-mail)',
-          labelSlot: 'Preferowana godzina',
-          labelNotes: 'Uwagi (np. wrażliwość na suszarkę, kołtuny, okolica spaceru)',
-          btnPrepare: 'Przygotuj podsumowanie zgłoszenia',
-          btnOpenCal: 'Book now ↗',
-          summaryHeading: 'Podsumowanie zgłoszenia',
-          btnCopySummary: 'Kopiuj tekst',
-          cardEyebrow: 'Szybki kalendarz',
-          cardTitle: 'Sprawdź wolne terminy',
-          cardDesc: 'Przejrzyj wszystkie opcje na jednej stronie lub przejdź od razu do wybranej usługi.',
-          activeLinkLabel: 'Wybrany link rezerwacji:',
-          panelAllOptionsBtn: 'Book now — wszystkie opcje ↗',
+          ownerLabel: 'Twoje imię / kontakt *',
+          dogLabel: 'Imię i wielkość psa',
+          slotsLabel: 'Preferowana pora dnia',
+          openSelectedCalBtn: 'Book now ↗',
+          prepareNoteBtn: 'Przygotuj notatkę',
           copyLinkBtn: 'Kopiuj link',
-          locationNote: '📍 Bielany, Warszawa • cookiescorner.pl',
-          hoursNote: '🕒 Terminy ustalane zgodnie z dostępnością w kalendarzu.',
-          footerCopy: 'Świąteczna pielęgnacja i spacery z czułością • cookiescorner.pl',
-          calOpenedMsg: 'Otwarto kalendarz rezerwacji w nowej karcie.',
-          calPopupBlockedMsg: 'Jeśli karta się nie otworzyła, kliknij link bezpośrednio.',
-          copiedMsg: 'Skopiowano do schowka.',
-          summaryPreparedMsg: 'Przygotowano podsumowanie zgłoszenia.',
-          posterSrc: 'festive_grooming_pl.jpeg',
+          footerCalLink: 'Kalendarz rezerwacji'
         },
         en: {
-          navServices: 'Services & Pricing',
           navInvitation: 'Invitation',
+          navReviews: 'Reviews',
           navBooking: 'Booking',
-          navBookBtn: 'Book now',
-          heroBadge: 'Warsaw Bielany • Festive Edition',
-          heroTitle: 'Calm Grooming & Festive Walks with Cookie and Toffee',
-          heroSubtitle: 'Unhurried one-on-one care in Warsaw Bielany. Get your pup holiday-ready or book a calm winter neighborhood walk.',
-          heroPrimaryCta: 'Book now ↗',
-          heroSecondaryCta: 'Explore services',
-          stat1Title: '1-on-1',
-          stat1Desc: 'No crates or rush',
-          stat2Title: 'Bielany',
-          stat2Desc: 'Studio & local walks',
-          stat3Title: 'PL / EN',
-          stat3Desc: 'Easy communication',
-          posterCaption: 'Hosts: Cookie & Toffee 🐾',
-          servicesEyebrow: 'Festive Menu',
-          servicesTitle: 'Choose a Service for Your Dog',
-          servicesSubtitle: 'Every session is tailored to your dog’s temperament and coat needs.',
-          s1Tag: 'Grooming • Small Dogs',
-          s1Title: 'Small Dog Grooming',
-          s1Desc: 'Bath, gentle drying, brushing, trim or hand-stripping, plus paw & nail care in a calm, low-stress setting.',
-          s1Price: 'from 150 PLN',
-          s1Duration: 'approx. 90 min',
-          s2Tag: 'Grooming • Medium Dogs',
-          s2Title: 'Medium Dog Grooming',
-          s2Desc: 'Full grooming with rest breaks as needed, tailored to coat density and sensitivity to dryers or handling.',
-          s2Price: 'from 190 PLN',
-          s2Duration: 'approx. 120 min',
-          s3Tag: 'Walks • Bielany',
-          s3Title: 'Bielany Dog Walk',
-          s3Desc: 'Solo or household walk around Bielany focused on safe pacing, leash comfort, and winter paw cleanups.',
-          s3Price: 'from 65 PLN',
-          s3Duration: '45–60 min',
+          navCta: 'Zapisz pupila',
+          heroBadge: 'Warsaw Bielany • Jana Kasprowicza 119E',
+          heroTitle: 'Festive grooming invitations for your pups!',
+          heroSubtitle: 'Our salon hosts — Cookie and Toffee — in their holiday sweaters are welcoming pups for calm baths, trims, and holiday care.',
+          smallPriceLabel: 'Small dogs • 1st visit',
+          smallPriceVal: '100 PLN',
+          mediumPriceLabel: 'Medium dogs • 1st visit',
+          mediumPriceVal: '150 PLN',
           bookNowBtn: 'Book now',
+          quickInquiryBtn: 'Quick inquiry below',
+          letterHeading: 'A holiday note from Cookie & Toffee',
+          letterBody1: 'Welcome to Cookie’s Corner at Jana Kasprowicza 119E in Warsaw Bielany! We care for every pup in a calm, low-stress atmosphere with warm water, gentle products, and plenty of patience.',
+          letterBody2: 'Whether your dog is stopping by for a holiday refresh or a solo walk around Bielany, we’re ready with a warm welcome and a cozy blanket.',
+          hostsBadge: '🐾 Hosts: Cookie & Toffee',
+          reviewsEyebrow: 'Google Maps • Cookie’s Corner',
+          reviewsTitle: 'Google Maps Reviews',
+          reviewsCountText: 'from 2 Google Maps reviews',
+          review1Quote: "My Cavalier came out clean, fragrant, and beautifully groomed. I'm very pleased and recommend it!",
+          review1Meta: 'Google Maps • 5.0 ★',
+          review2Quote: 'Great atmosphere, wonderfully cut shitzu. I recommend it.',
+          review2Meta: 'Google Maps • 5.0 ★',
+          hoursLabel: 'Opening hours',
+          hoursWeekday: 'Mon–Fri: 10:00 AM – 6:00 PM',
+          hoursWeekend: 'Sat–Sun: 10:00 AM – 2:00 PM',
+          reviewsSummaryTitle: 'Google Maps Rating Summary',
+          reviewsNote: 'Average rating of 5.0/5 based on 2 Google Maps reviews.',
+          bookingEyebrow: 'Booking & quick inquiry',
+          bookingTitle: 'Choose a service or prepare a note',
+          allOptionsBtn: 'All booking options',
+          ovSmallSub: 'Small dogs • 100 PLN',
+          ovSmallTitle: 'Small dog grooming',
+          ovMediumSub: 'Medium dogs • 150 PLN',
+          ovMediumTitle: 'Medium dog grooming',
+          ovWalkSub: 'Bielany • Solo 1:1',
+          ovWalkTitle: 'Bielany dog walk',
           selectBtn: 'Select →',
-          invBadge: 'Holiday Invitation',
-          invSign: 'Warmest wishes — Cookie, Toffee & team',
-          invTitle: 'Winter Calm, Fresh Coats & Time Together',
-          invP1: 'December in the city gets busy fast, so at Cookie’s Corner we keep things gentle with warm towels, quiet pacing, and full focus on your dog’s comfort.',
-          invP2: 'Whether your pup needs a tidy-up before holiday gatherings or a steady walk in Bielany, you can pick a slot in the calendar or prepare a quick note below.',
-          formTitle: 'Booking & Inquiry Summary',
-          formSubtitle: 'Pick a service and preferred time of day to open the calendar or prepare a message.',
-          overviewSmall: 'Small dog',
-          overviewMedium: 'Medium dog',
-          overviewWalk: 'Bielany walk',
-          bookNowArrow: 'Book now ↗',
-          labelService: 'Service',
-          optSmall: 'Small Dog Grooming',
-          optMedium: 'Medium Dog Grooming',
-          optWalk: 'Bielany Dog Walk',
-          labelDog: 'Dog’s name & breed',
-          labelContact: 'Your contact (phone / email)',
-          labelSlot: 'Preferred time',
-          labelNotes: 'Notes (e.g., dryer sensitivity, tangles, walk area)',
-          btnPrepare: 'Prepare Inquiry Summary',
-          btnOpenCal: 'Book now ↗',
-          summaryHeading: 'Inquiry Summary',
-          btnCopySummary: 'Copy text',
-          cardEyebrow: 'Quick Calendar',
-          cardTitle: 'Check Available Slots',
-          cardDesc: 'Browse all options on one page or jump straight to a specific service.',
-          activeLinkLabel: 'Selected booking link:',
-          panelAllOptionsBtn: 'Book now — all options ↗',
+          ownerLabel: 'Your name / contact *',
+          dogLabel: 'Dog’s name & size',
+          slotsLabel: 'Preferred time of day',
+          openSelectedCalBtn: 'Book now ↗',
+          prepareNoteBtn: 'Prepare note',
           copyLinkBtn: 'Copy link',
-          locationNote: '📍 Bielany, Warsaw • cookiescorner.pl',
-          hoursNote: '🕒 Slots follow live calendar availability.',
-          footerCopy: 'Festive grooming & gentle walks • cookiescorner.pl',
-          calOpenedMsg: 'Opened the booking calendar in a new tab.',
-          calPopupBlockedMsg: 'If a new tab did not open, click the link directly.',
-          copiedMsg: 'Copied to clipboard.',
-          summaryPreparedMsg: 'Prepared your inquiry summary.',
-          posterSrc: 'festive_grooming_en.jpeg',
-        },
+          footerCalLink: 'Booking calendar'
+        }
       };
 
       let currentLang = 'pl';
-      let selectedSlot = TIME_SLOTS[0];
+      let selectedService = 'small';
+      let selectedSlot = '10:00';
 
-      // Populate subtle decorative snowflakes across the viewport
-      // Sync active link preview and booking overview links
-      function syncServiceCalUrl(serviceKey) {
-        const key = CAL_URLS[serviceKey] ? serviceKey : 'small-groom';
-        const url = getCalUrlForService(key);
-        const activeTextEl = document.getElementById('active-cal-url-text');
-        const formCalLink = document.getElementById('form-cal-link');
-        const heroCalLink = document.getElementById('hero-cal-link');
-        const navCalLink = document.getElementById('nav-cal-link');
-        const panelCalLink = document.getElementById('panel-cal-link');
-
-        if (activeTextEl) activeTextEl.textContent = url;
-        if (formCalLink) formCalLink.href = CAL_URLS.overview;
-        if (heroCalLink) heroCalLink.href = CAL_URLS.overview;
-        if (navCalLink) navCalLink.href = CAL_URLS.overview;
-        if (panelCalLink) panelCalLink.href = CAL_URLS.overview;
-      }
+      function showStatus(message) {
+        const box = document.getElementById('status-box');
+        if (!box) return;
+        box.textContent = message;
+        box.classList.remove('hidden');
       }
 
-      // Render selectable appointment time slots
-      function renderTimeSlots() {
-        const container = document.getElementById('time-slots-container');
-        if (!container) return;
-        container.innerHTML = '';
-        TIME_SLOTS.forEach((slot) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const isSelected = slot === selectedSlot;
-          btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-            isSelected
-              ? 'bg-pine text-white shadow-sm'
-              : 'bg-cream hover:bg-parchment text-ink border border-pine/20'
-          }`;
-          btn.textContent = slot;
-          btn.onclick = function () {
-            pickTimeSlot(slot);
-          };
-          container.appendChild(btn);
-        });
-      }
-
-      function pickTimeSlot(slot) {
-        selectedSlot = slot;
-        renderTimeSlots();
-      }
-
-      function getCurrentServiceKey() {
-        const selectEl = document.getElementById('service-select');
-        return selectEl && CAL_URLS[selectEl.value] ? selectEl.value : 'small-groom';
-      }
-
-      function getCalUrlForService(serviceKey) {
-        if (serviceKey === 'overview') return CAL_URLS.overview;
-        return CAL_URLS[serviceKey] || CAL_URLS.overview;
-      }
-
-      // Sync active link preview and booking page links
-      function syncServiceCalUrl(serviceKey) {
-        const key = CAL_URLS[serviceKey] ? serviceKey : 'small-groom';
-        const url = getCalUrlForService(key);
-        const activeTextEl = document.getElementById('active-cal-url-text');
-        const formCalLink = document.getElementById('form-cal-link');
-        const heroCalLink = document.getElementById('hero-cal-link');
-        const navCalLink = document.getElementById('nav-cal-link');
-        const panelCalLink = document.getElementById('panel-cal-link');
-
-        if (activeTextEl) activeTextEl.textContent = url;
-        if (formCalLink) formCalLink.href = BOOKING_PAGE_URL;
-        if (heroCalLink) heroCalLink.href = BOOKING_PAGE_URL;
-        if (navCalLink) navCalLink.href = BOOKING_PAGE_URL;
-        if (panelCalLink) panelCalLink.href = BOOKING_PAGE_URL;
-      }
-
-      function showCalStatus(message) {
-        const el = document.getElementById('cal-status-msg');
-        if (!el) return;
-        el.textContent = message;
-        el.classList.remove('hidden');
-      }
-
-      function handleCalendarClick(event, explicitServiceKey) {
-        const key = explicitServiceKey || 'overview';
-        if (explicitServiceKey && CAL_URLS[explicitServiceKey] && explicitServiceKey !== 'overview') {
-          const selectEl = document.getElementById('service-select');
-          if (selectEl) selectEl.value = explicitServiceKey;
-          syncServiceCalUrl(explicitServiceKey);
-        }
-        const targetUrl = getCalUrlForService(key);
-        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
+      window.setLanguage = function (lang) {
         try {
-          const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-          if (opened) {
-            if (event) event.preventDefault();
-            showCalStatus(dict.calOpenedMsg);
-            return false;
+          currentLang = lang === 'en' ? 'en' : 'pl';
+          document.documentElement.lang = currentLang;
+
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+
+          const r1 = document.getElementById('review-1-quote');
+          const r2 = document.getElementById('review-2-quote');
+          if (r1 && dict.review1Quote) r1.textContent = dict.review1Quote;
+          if (r2 && dict.review2Quote) r2.textContent = dict.review2Quote;
+
+          const poster = document.getElementById('festive-poster-img');
+          if (poster) {
+            poster.src = currentLang === 'en' ? 'festive_grooming_en.jpeg' : 'festive_grooming_pl.jpeg';
           }
-          showCalStatus(dict.calPopupBlockedMsg);
-          return true;
+
+          const btnPl = document.getElementById('btn-lang-pl');
+          const btnEn = document.getElementById('btn-lang-en');
+          if (btnPl && btnEn) {
+            if (currentLang === 'en') {
+              btnEn.className = 'px-2.5 py-1 rounded-full bg-pine text-white transition cursor-pointer';
+              btnPl.className = 'px-2.5 py-1 rounded-full text-pineDeep hover:bg-pine/10 transition cursor-pointer';
+            } else {
+              btnPl.className = 'px-2.5 py-1 rounded-full bg-pine text-white transition cursor-pointer';
+              btnEn.className = 'px-2.5 py-1 rounded-full text-pineDeep hover:bg-pine/10 transition cursor-pointer';
+            }
+          }
         } catch (err) {
-          showCalStatus(dict.calPopupBlockedMsg);
-          return true;
+          showStatus('Language switch error: ' + err.message);
         }
-      }
+      };
 
-      function selectServiceInForm(serviceKey) {
-        const selectEl = document.getElementById('service-select');
-        if (selectEl && CAL_URLS[serviceKey]) {
-          selectEl.value = serviceKey;
-          syncServiceCalUrl(serviceKey);
-        }
-        const formSection = document.getElementById('booking-form');
-        if (formSection) {
-          formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      // Switch page language between PL and EN
-      function setLanguage(lang) {
-        currentLang = lang === 'en' ? 'en' : 'pl';
-        document.documentElement.lang = currentLang;
-
-        const plBtn = document.getElementById('lang-pl-btn');
-        const enBtn = document.getElementById('lang-en-btn');
-        if (plBtn && enBtn) {
-          if (currentLang === 'pl') {
-            plBtn.className = 'px-2.5 py-1 rounded-full bg-pine text-cream transition cursor-pointer';
-            enBtn.className = 'px-2.5 py-1 rounded-full text-ink/75 hover:text-pine transition cursor-pointer';
+      window.selectService = function (serviceKey) {
+        selectedService = CAL_LINKS[serviceKey] ? serviceKey : 'small';
+        ['small', 'medium', 'walk'].forEach(function (key) {
+          const card = document.getElementById('card-' + key);
+          if (!card) return;
+          if (key === selectedService) {
+            card.classList.remove('border-pine/15', 'border');
+            card.classList.add('border-pine', 'border-2');
           } else {
-            enBtn.className = 'px-2.5 py-1 rounded-full bg-pine text-cream transition cursor-pointer';
-            plBtn.className = 'px-2.5 py-1 rounded-full text-ink/75 hover:text-pine transition cursor-pointer';
-          }
-        }
-
-        const dict = TRANSLATIONS[currentLang];
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (key && dict[key]) {
-            el.textContent = dict[key];
+            card.classList.remove('border-pine', 'border-2');
+            card.classList.add('border-pine/15', 'border');
           }
         });
-
-        const posterImg = document.getElementById('festive-poster-img');
-        if (posterImg && dict.posterSrc) {
-          posterImg.src = dict.posterSrc;
+        const selectedBtn = document.getElementById('selected-cal-btn');
+        if (selectedBtn) {
+          selectedBtn.href = CAL_LINKS[selectedService];
         }
+      };
 
-        syncServiceCalUrl(getCurrentServiceKey());
-      }
+      window.selectSlot = function (slot) {
+        selectedSlot = slot;
+        document.querySelectorAll('.slot-btn').forEach(function (btn) {
+          if (btn.getAttribute('data-slot') === slot) {
+            btn.className = 'slot-btn px-3 py-2 rounded-xl text-xs font-bold bg-pine text-white cursor-pointer';
+          } else {
+            btn.className = 'slot-btn px-3 py-2 rounded-xl text-xs font-bold bg-cream text-pineDeep border border-pine/20 cursor-pointer';
+          }
+        });
+      };
 
-      function handleFormSubmit(event) {
-        if (event) event.preventDefault();
+      window.prepareNote = function () {
+        const ownerEl = document.getElementById('owner-input');
+        const dogEl = document.getElementById('dog-input');
+        const owner = ownerEl ? ownerEl.value.trim() : '';
+        const dog = dogEl ? dogEl.value.trim() : '';
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
-        const serviceKey = getCurrentServiceKey();
-        const selectEl = document.getElementById('service-select');
-        const serviceLabel = selectEl && selectEl.options[selectEl.selectedIndex]
-          ? selectEl.options[selectEl.selectedIndex].text
-          : serviceKey;
-        const dog = (document.getElementById('dog-name')?.value || '').trim() || '-';
-        const contact = (document.getElementById('owner-contact')?.value || '').trim() || '-';
-        const notes = (document.getElementById('visit-notes')?.value || '').trim() || '-';
-        const link = getCalUrlForService(serviceKey);
 
-        const summary = currentLang === 'en'
-          ? `Cookie’s Corner Inquiry\nService: ${serviceLabel}\nDog: ${dog}\nPreferred time: ${selectedSlot}\nContact: ${contact}\nNotes: ${notes}\nCalendar: ${link}`
-          : `Zgłoszenie — Cookie’s Corner\nUsługa: ${serviceLabel}\nPies: ${dog}\nPreferowana godzina: ${selectedSlot}\nKontakt: ${contact}\nUwagi: ${notes}\nKalendarz: ${link}`;
+        const serviceLabel =
+          selectedService === 'medium'
+            ? dict.ovMediumTitle
+            : selectedService === 'walk'
+            ? dict.ovWalkTitle
+            : dict.ovSmallTitle;
 
-        const outputBox = document.getElementById('summary-output');
-        const summaryText = document.getElementById('summary-text');
-        if (summaryText) summaryText.textContent = summary;
-        if (outputBox) outputBox.classList.remove('hidden');
-        showCalStatus(dict.summaryPreparedMsg);
-      }
+        const link = CAL_LINKS[selectedService] || CAL_LINKS.overview;
+        const text =
+          currentLang === 'en'
+            ? `Cookie’s Corner Inquiry\nService: ${serviceLabel}\nPreferred time: ${selectedSlot}\nContact: ${owner || '—'}\nDog: ${dog || '—'}\nBooking link: ${link}`
+            : `Zapytanie — Cookie’s Corner\nUsługa: ${serviceLabel}\nPreferowana pora: ${selectedSlot}\nKontakt: ${owner || '—'}\nPiesek: ${dog || '—'}\nLink do rezerwacji: ${link}`;
 
-      function copyToClipboard(text) {
-        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
+        showStatus(text);
+      };
+
+      window.copyBookingLink = function () {
+        const url = CAL_LINKS[selectedService] || CAL_LINKS.overview;
         try {
-          const textarea = document.createElement('textarea');
-          textarea.value = text;
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
+          const temp = document.createElement('textarea');
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
           document.execCommand('copy');
-          document.body.removeChild(textarea);
-          showCalStatus(dict.copiedMsg);
+          document.body.removeChild(temp);
+          showStatus(currentLang === 'en' ? 'Copied link: ' + url : 'Skopiowano link: ' + url);
         } catch (err) {
-          showCalStatus(dict.calPopupBlockedMsg);
+          showStatus(url);
+        }
+      };
+
+      function initSnowflakes() {
+        const layer = document.getElementById('snow-layer');
+        if (!layer) return;
+        const count = 20;
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = i % 2 === 0 ? '❄' : '•';
+          flake.style.left = Math.round(Math.random() * 100) + '%';
+          flake.style.fontSize = (10 + Math.round(Math.random() * 10)) + 'px';
+          flake.style.animationDuration = (9 + Math.random() * 8) + 's';
+          flake.style.animationDelay = (-Math.random() * 10) + 's';
+          flake.style.setProperty('--drift', (-25 + Math.round(Math.random() * 50)) + 'px');
+          layer.appendChild(flake);
         }
       }
 
-      function copySummaryText() {
-        const text = document.getElementById('summary-text')?.textContent || '';
-        if (text) copyToClipboard(text);
-      }
-
-      function copyActiveCalLink() {
-        const url = getCalUrlForService(getCurrentServiceKey());
-        copyToClipboard(url);
-      }
-
-      window.setLanguage = setLanguage;
-      window.pickTimeSlot = pickTimeSlot;
-      window.selectServiceInForm = selectServiceInForm;
-      window.syncServiceCalUrl = syncServiceCalUrl;
-      window.handleCalendarClick = handleCalendarClick;
-      window.handleFormSubmit = handleFormSubmit;
-      window.copySummaryText = copySummaryText;
-      window.copyActiveCalLink = copyActiveCalLink;
-
-      renderSnowflakes();
-      renderTimeSlots();
-      setLanguage('pl');
+      window.addEventListener('load', function () {
+        const yearEl = document.getElementById('year-span');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+        initSnowflakes();
+        window.setLanguage('pl');
+        window.selectService('small');
+        window.selectSlot('10:00');
+      });
     })();
   </script>
 </body>
