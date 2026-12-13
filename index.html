@@ -3,83 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie’s Corner — Świąteczne zapisy | Festive Grooming & Walks</title>
+  <title>Cookie’s Corner — Świąteczna pielęgnacja i spacery • Bielany, Warszawa</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fraunces', 'serif'],
           },
           colors: {
             cream: '#FAF6F0',
-            parchment: '#F3ECE0',
+            parchment: '#F3ECE1',
+            ink: '#221C1A',
             pine: '#1E4635',
             pineDeep: '#133024',
-            berry: '#8F2D36',
-            plum: '#4A1D42',
-            gold: '#D4A24C',
-            toffee: '#8C583A',
-            ink: '#231F1D',
+            berry: '#8B2635',
+            plum: '#4A1942',
+            toffee: '#8C5327',
+            gold: '#D4A359',
           },
         },
       },
     };
   </script>
   <style>
-    /* Gentle snow overlay */
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 30;
-    }
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 1px 3px rgba(19, 48, 36, 0.25);
-      animation: fall linear infinite;
-      user-select: none;
-    }
-    @keyframes fall {
+    @keyframes snowfall {
       0% {
-        transform: translateY(-12px) translateX(0) rotate(0deg);
+        transform: translateY(-12vh) translateX(0);
         opacity: 0;
       }
-      12% {
-        opacity: 0.9;
+      15% {
+        opacity: 0.75;
       }
-      88% {
-        opacity: 0.85;
+      85% {
+        opacity: 0.75;
       }
       100% {
-        transform: translateY(105vh) translateX(28px) rotate(240deg);
+        transform: translateY(105vh) translateX(24px);
         opacity: 0;
       }
+    }
+    .snowflake {
+      position: fixed;
+      top: -12vh;
+      pointer-events: none;
+      z-index: 30;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(19, 48, 36, 0.25);
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
   </style>
 </head>
-<body class="bg-cream text-ink font-sans antialiased selection:bg-berry selection:text-white overflow-x-hidden">
-  <!-- Decorative falling snowflakes -->
-  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+<body class="bg-cream text-ink font-sans antialiased overflow-x-hidden selection:bg-gold/30">
+  <!-- Gentle Snowflakes Layer -->
+  <div id="snow-layer" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-pine/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 min-w-0">
-        <span class="w-9 h-9 rounded-full bg-pine text-cream font-display font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
-          CC
+        <span class="w-9 h-9 rounded-2xl bg-pine text-cream flex items-center justify-center font-display font-bold text-lg shrink-0">
+          🐾
         </span>
-        <span class="font-display font-bold text-lg sm:text-xl text-pine truncate">
-          Cookie’s Corner
-        </span>
+        <div class="truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-pineDeep tracking-tight">Cookie’s Corner</span>
+          <span class="hidden sm:inline text-xs text-ink/60 ml-1.5">Bielany</span>
+        </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-ink/80">
@@ -89,19 +85,18 @@
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Language Toggle (PL / EN) -->
-        <div class="inline-flex rounded-full bg-parchment p-1 border border-pine/15 text-xs font-bold" role="group" aria-label="Language switch">
+        <div class="inline-flex items-center bg-parchment border border-pine/20 rounded-full p-0.5 text-xs font-bold">
           <button
-            type="button"
             id="lang-pl-btn"
+            type="button"
             onclick="setLanguage('pl')"
             class="px-2.5 py-1 rounded-full bg-pine text-cream transition cursor-pointer"
           >
             PL
           </button>
           <button
-            type="button"
             id="lang-en-btn"
+            type="button"
             onclick="setLanguage('en')"
             class="px-2.5 py-1 rounded-full text-ink/75 hover:text-pine transition cursor-pointer"
           >
@@ -115,7 +110,7 @@
           target="_blank"
           rel="noopener noreferrer"
           onclick="return handleCalendarClick(event, 'overview')"
-          class="bg-berry hover:bg-plum text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition"
+          class="bg-pine hover:bg-pineDeep text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition"
           data-i18n="navBookBtn"
         >
           Book now
@@ -126,19 +121,19 @@
 
   <main id="top">
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-parchment via-cream to-cream pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-pine/10">
+    <section class="relative py-10 sm:py-16 lg:py-20 bg-gradient-to-b from-parchment/80 via-cream to-cream border-b border-pine/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 bg-pine/10 text-pine px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide">
-            <span>🎄</span>
+          <div class="inline-flex items-center gap-2 bg-white border border-pine/15 text-pine px-3.5 py-1.5 rounded-full text-xs font-bold shadow-2xs">
+            <span>❄️</span>
             <span data-i18n="heroBadge">Warszawa Bielany • Świąteczna edycja</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-pineDeep leading-[1.12]" data-i18n="heroTitle">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-pineDeep leading-[1.12] tracking-tight" data-i18n="heroTitle">
             Spokojna pielęgnacja i świąteczne spacery z Cookie i Toffee
           </h1>
 
-          <p class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
             Indywidualne podejście bez pośpiechu na warszawskich Bielanach. Zadbaj o świąteczny wygląd swojego psa lub zarezerwuj spokojny spacer w zimowej aurze.
           </p>
 
@@ -580,8 +575,10 @@
 
   <script>
     (function () {
+      // Primary booking anchor and per-service Cal.com endpoints
+      const BOOKING_PAGE_URL = 'https://www.cookiescorner.pl/#booking';
       const CAL_URLS = {
-        'overview': 'https://cal.com/cookies-corner-2a0fjh',
+        overview: 'https://cal.com/cookies-corner-2a0fjh',
         'small-groom': 'https://cal.com/cookies-corner-2a0fjh/secret',
         'medium-groom': 'https://cal.com/cookies-corner-2a0fjh/grooming-medium-dog',
         'bielany-walk': 'https://cal.com/cookies-corner-2a0fjh/dog-walk',
@@ -662,6 +659,7 @@
           calOpenedMsg: 'Otwarto kalendarz rezerwacji w nowej karcie.',
           calPopupBlockedMsg: 'Jeśli karta się nie otworzyła, kliknij link bezpośrednio.',
           copiedMsg: 'Skopiowano do schowka.',
+          summaryPreparedMsg: 'Przygotowano podsumowanie zgłoszenia.',
           posterSrc: 'festive_grooming_pl.jpeg',
         },
         en: {
@@ -736,6 +734,7 @@
           calOpenedMsg: 'Opened the booking calendar in a new tab.',
           calPopupBlockedMsg: 'If a new tab did not open, click the link directly.',
           copiedMsg: 'Copied to clipboard.',
+          summaryPreparedMsg: 'Prepared your inquiry summary.',
           posterSrc: 'festive_grooming_en.jpeg',
         },
       };
@@ -743,23 +742,26 @@
       let currentLang = 'pl';
       let selectedSlot = TIME_SLOTS[0];
 
-      function renderSnowflakes() {
-        const layer = document.getElementById('snow-layer');
-        if (!layer) return;
-        layer.innerHTML = '';
-        const count = 18;
-        for (let i = 0; i < count; i += 1) {
-          const flake = document.createElement('span');
-          flake.className = 'snowflake';
-          flake.textContent = i % 3 === 0 ? '❄' : '•';
-          flake.style.left = `${(i * 5.7) % 100}%`;
-          flake.style.fontSize = `${10 + (i % 4) * 4}px`;
-          flake.style.animationDuration = `${8 + (i % 5) * 2.2}s`;
-          flake.style.animationDelay = `${(i % 6) * -1.4}s`;
-          layer.appendChild(flake);
-        }
+      // Populate subtle decorative snowflakes across the viewport
+      // Sync active link preview and booking overview links
+      function syncServiceCalUrl(serviceKey) {
+        const key = CAL_URLS[serviceKey] ? serviceKey : 'small-groom';
+        const url = getCalUrlForService(key);
+        const activeTextEl = document.getElementById('active-cal-url-text');
+        const formCalLink = document.getElementById('form-cal-link');
+        const heroCalLink = document.getElementById('hero-cal-link');
+        const navCalLink = document.getElementById('nav-cal-link');
+        const panelCalLink = document.getElementById('panel-cal-link');
+
+        if (activeTextEl) activeTextEl.textContent = url;
+        if (formCalLink) formCalLink.href = CAL_URLS.overview;
+        if (heroCalLink) heroCalLink.href = CAL_URLS.overview;
+        if (navCalLink) navCalLink.href = CAL_URLS.overview;
+        if (panelCalLink) panelCalLink.href = CAL_URLS.overview;
+      }
       }
 
+      // Render selectable appointment time slots
       function renderTimeSlots() {
         const container = document.getElementById('time-slots-container');
         if (!container) return;
@@ -792,10 +794,11 @@
       }
 
       function getCalUrlForService(serviceKey) {
-        if (serviceKey === 'overview') return CAL_URLS['overview'];
-        return CAL_URLS[serviceKey] || CAL_URLS['overview'];
+        if (serviceKey === 'overview') return CAL_URLS.overview;
+        return CAL_URLS[serviceKey] || CAL_URLS.overview;
       }
 
+      // Sync active link preview and booking page links
       function syncServiceCalUrl(serviceKey) {
         const key = CAL_URLS[serviceKey] ? serviceKey : 'small-groom';
         const url = getCalUrlForService(key);
@@ -804,11 +807,12 @@
         const heroCalLink = document.getElementById('hero-cal-link');
         const navCalLink = document.getElementById('nav-cal-link');
         const panelCalLink = document.getElementById('panel-cal-link');
+
         if (activeTextEl) activeTextEl.textContent = url;
-        if (formCalLink) formCalLink.href = CAL_URLS['overview'];
-        if (heroCalLink) heroCalLink.href = CAL_URLS['overview'];
-        if (navCalLink) navCalLink.href = CAL_URLS['overview'];
-        if (panelCalLink) panelCalLink.href = CAL_URLS['overview'];
+        if (formCalLink) formCalLink.href = BOOKING_PAGE_URL;
+        if (heroCalLink) heroCalLink.href = BOOKING_PAGE_URL;
+        if (navCalLink) navCalLink.href = BOOKING_PAGE_URL;
+        if (panelCalLink) panelCalLink.href = BOOKING_PAGE_URL;
       }
 
       function showCalStatus(message) {
@@ -854,6 +858,7 @@
         }
       }
 
+      // Switch page language between PL and EN
       function setLanguage(lang) {
         currentLang = lang === 'en' ? 'en' : 'pl';
         document.documentElement.lang = currentLang;
@@ -907,7 +912,7 @@
         const summaryText = document.getElementById('summary-text');
         if (summaryText) summaryText.textContent = summary;
         if (outputBox) outputBox.classList.remove('hidden');
-        showCalStatus(dict.calOpenedMsg.replace('Otwarto kalendarz rezerwacji w nowej karcie.', 'Przygotowano podsumowanie zgłoszenia.').replace('Opened the booking calendar in a new tab.', 'Prepared your inquiry summary.'));
+        showCalStatus(dict.summaryPreparedMsg);
       }
 
       function copyToClipboard(text) {
