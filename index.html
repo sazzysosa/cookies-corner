@@ -38,30 +38,30 @@
 </head>
 <body class="bg-pine text-stone-900 font-sans antialiased overflow-x-hidden">
   <!-- Top Navigation -->
-  <header class="bg-cream border-b border-stone-200/80 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-pine text-lg tracking-tight shrink-0">
+  <header class="bg-cream border-b border-stone-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-24 sm:h-28 flex items-center justify-between gap-3 lg:gap-6">
+      <a href="#top" class="flex items-center gap-3.5 sm:gap-4 font-black text-pine text-2xl sm:text-3xl lg:text-4xl tracking-tight shrink-0 whitespace-nowrap">
         <img
           id="brand-logo-img"
           src="cookies-corner-logo-festive.png"
           alt="Cookie’s Corner Salon Groomerski Festive Logo"
           onerror="this.style.display='none'; document.getElementById('brand-logo-fallback').classList.remove('hidden');"
-          class="w-10 h-10 rounded-full object-cover border border-pine/20 bg-white shrink-0"
+          class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full object-cover border-2 border-pine/20 bg-white shadow-sm shrink-0"
         />
-        <span id="brand-logo-fallback" class="hidden w-10 h-10 rounded-full bg-pine text-cream flex items-center justify-center text-base shrink-0">🐾</span>
+        <span id="brand-logo-fallback" class="hidden w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-pine text-cream flex items-center justify-center text-3xl shrink-0">🐾</span>
         <span>Cookie’s Corner</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-700">
-        <a href="#holiday" data-i18n="navHoliday" class="hover:text-pine transition">Holiday</a>
-        <a href="#pricelist" data-i18n="navPrices" class="hover:text-pine transition">Breed Prices</a>
-        <a href="#reviews" data-i18n="navReviews" class="hover:text-pine transition">Reviews</a>
-        <a href="#booking" data-i18n="navBooking" class="hover:text-pine transition">Booking</a>
-        <a href="#location" data-i18n="navLocation" class="hover:text-pine transition">Bielany Salon</a>
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-semibold text-stone-700 whitespace-nowrap">
+        <a href="#holiday" data-i18n="navHoliday" class="hover:text-pine transition whitespace-nowrap">Holiday</a>
+        <a href="#pricelist" data-i18n="navPrices" class="hover:text-pine transition whitespace-nowrap">Breed Prices</a>
+        <a href="#reviews" data-i18n="navReviews" class="hover:text-pine transition whitespace-nowrap">Reviews</a>
+        <a href="#booking" data-i18n="navBooking" class="hover:text-pine transition whitespace-nowrap">Booking</a>
+        <a href="#location" data-i18n="navLocation" class="hover:text-pine transition whitespace-nowrap">Bielany Salon</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="inline-flex rounded-xl bg-stone-200/80 p-1 text-xs font-bold">
+      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <div class="inline-flex rounded-xl bg-stone-200/80 p-1 text-xs font-bold whitespace-nowrap">
           <button type="button" id="lang-pl" onclick="setLanguage('pl')" class="px-2.5 py-1 rounded-lg transition cursor-pointer">PL</button>
           <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition cursor-pointer">EN</button>
         </div>
@@ -69,7 +69,7 @@
           id="top-book-btn"
           href="#booking"
           data-i18n="bookNow"
-          class="bg-berry hover:bg-[#82202E] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition"
+          class="bg-berry hover:bg-[#82202E] text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition whitespace-nowrap"
         >
           Book Now
         </a>
