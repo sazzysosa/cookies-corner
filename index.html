@@ -41,7 +41,14 @@
   <header class="bg-cream border-b border-stone-200/80 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 font-extrabold text-pine text-lg tracking-tight shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-pine text-cream flex items-center justify-center text-base">🐾</span>
+        <img
+          id="brand-logo-img"
+          src="cookies-corner-logo-festive.png"
+          alt="Cookie’s Corner Salon Groomerski Festive Logo"
+          onerror="this.style.display='none'; document.getElementById('brand-logo-fallback').classList.remove('hidden');"
+          class="w-10 h-10 rounded-full object-cover border border-pine/20 bg-white shrink-0"
+        />
+        <span id="brand-logo-fallback" class="hidden w-10 h-10 rounded-full bg-pine text-cream flex items-center justify-center text-base shrink-0">🐾</span>
         <span>Cookie’s Corner</span>
       </a>
 
@@ -78,10 +85,15 @@
         <div class="w-48 h-48 sm:w-56 sm:h-56 shrink-0 rounded-2xl overflow-hidden bg-cream flex items-center justify-center">
           <img
             id="sleigh-gif-img"
-            src="Santa’s Festive Sleigh Ride Animation_2.gif"
+            src="Santa’s Festive Sleigh Ride Animation.gif"
             alt="Cookie and Toffee riding in a sleigh pulled by reindeers"
-            class="w-full h-full object-contain sleigh-float"
+            class="w-full h-full object-cover rounded-2xl sleigh-float"
           />
+          <div id="sleigh-gif-fallback" class="hidden w-full h-full rounded-2xl bg-gradient-to-b from-slate-900 via-pine to-emerald-900 text-cream p-4 flex flex-col items-center justify-center text-center gap-2">
+            <span class="text-3xl">🛷🦌🦌</span>
+            <span class="text-xs font-extrabold tracking-wide text-amber-200">Cookie &amp; Toffee</span>
+            <span class="text-[11px] text-white/80 leading-snug">Holiday Sleigh Express • Bielany</span>
+          </div>
         </div>
 
         <!-- Text Block -->
@@ -741,31 +753,24 @@
     // Initialize sleigh GIF fallback chain and UI
     document.addEventListener('DOMContentLoaded', () => {
       const sleighImg = document.getElementById('sleigh-gif-img');
+      const sleighFallback = document.getElementById('sleigh-gif-fallback');
       if (sleighImg) {
         const candidates = [
-          'Santa’s Festive Sleigh Ride Animation_2.gif',
           'Santa’s Festive Sleigh Ride Animation.gif',
+          "Santa's Festive Sleigh Ride Animation.gif",
+          'Santa’s Festive Sleigh Ride Animation_2.gif',
         ];
         let idx = 0;
         sleighImg.onerror = () => {
           idx += 1;
           if (idx < candidates.length) {
             sleighImg.src = candidates[idx];
+          } else {
+            sleighImg.classList.add('hidden');
+            if (sleighFallback) sleighFallback.classList.remove('hidden');
           }
         };
       }
 
       setLanguage('en');
-
-      const mapIframe = document.getElementById('salon-map-iframe');
-      const mapFallback = document.getElementById('salon-map-fallback');
-      if (mapIframe && mapFallback) {
-        mapIframe.addEventListener('error', () => {
-          mapIframe.classList.add('hidden');
-          mapFallback.classList.remove('hidden');
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
